@@ -56,14 +56,14 @@ Werte für `-p` werden, wenn möglich, als JSON geparst, andernfalls als Zeichen
 
 ## Aktuelle Einschränkungen {#current-limitations}
 
-KhonsuGraph 0.3.0 verwendet HawDB 0.29.0, dessen Cypher sich von anderen Graphdatenbanken unterscheidet:
+KhonsuGraph 0.4.0 verwendet HawDB 0.41.0, dessen Cypher sich von anderen Graphdatenbanken unterscheidet:
 
-- `labels()`, `keys()`, `properties()`, `CALL db.*` und `SHOW` werden nicht unterstützt. Verwenden Sie `khonsu schema` für Metadaten.
+- `labels(n)` funktioniert; `keys()`, `properties()`, `CALL db.*` und `SHOW` werden nicht unterstützt. Verwenden Sie `khonsu schema` für Metadaten.
 - `count`, `sum`, `collect`, `min`, `max` und `avg` sind die unterstützten Aggregatfunktionen, auch über Ausdrücke.
 - Ein Lesevorgang beginnt mit `MATCH` oder `UNWIND`. Ein bloßes `RETURN 1` wird nicht geparst, und `OPTIONAL MATCH` kann nicht die erste Klausel sein.
 - Muster variabler Länge erfordern einen Beziehungstyp und keine Beziehungsvariable. Ein Muster ohne Beziehungstyp funktioniert nur für einen Sprung.
 - Pfadvariablen funktionieren nur bei `shortestPath` und `allShortestPaths`.
-- Zeichenketten lassen sich nicht mit `+` verketten, und `toLower`, `toUpper`, `reduce`, `any`, `all`, `none` und `exists` stehen nicht zur Verfügung.
+- Zeichenketten lassen sich mit `+` verketten und `reduce` funktioniert, aber `toLower`, `toUpper`, `any`, `all`, `none` und `exists` stehen nicht zur Verfügung.
 - `CREATE` nimmt ein Muster pro Anweisung. `LOAD CSV` ist abgeschaltet; bringen Sie Dateien mit einer [Datenquelle](./data-sources) ein.
 - Skalares `IN`, Listenverständnisse, `json_value()` auf JSON-Text, Datumsangaben und Zeitdauern sowie `SET` auf Beziehungseigenschaften werden unterstützt.
 - Lesevorgänge haben eine Ausführungsobergrenze von 100.000 Zeilen. `--max-rows` begrenzt nur die angezeigten Zeilen nach der Ausführung, verwenden Sie daher zusätzlich `LIMIT` in der Abfrage.
@@ -74,10 +74,10 @@ Ein Graph, der vor HawDB 0.25 geschrieben wurde, also von KhonsuGraph 0.2.0 oder
 
 ## Eine Abfrage prüfen oder in den Begriffen der Ontologie fragen {#semantic}
 
-`--validate-only` prüft eine Cypher-Anweisung gegen die Labels, Beziehungstypen und Muster des Graphen und führt nichts aus: Ein falsch geschriebenes Label, eine in falscher Richtung verfolgte Beziehung oder ein Muster, das der Graph nicht enthält, wird mit ähnlichen Namen gemeldet. Mit `--semantic` kann eine Abfrage Konzepte wie `Device` und `Account` statt der Labels einer Quelle nennen. Beides kommt mit dem Release nach 0.3.0; siehe [Ontologie](./ontology#semantic).
+`--validate-only` prüft eine Cypher-Anweisung gegen die Labels, Beziehungstypen und Muster des Graphen und führt nichts aus: Ein falsch geschriebenes Label, eine in falscher Richtung verfolgte Beziehung oder ein Muster, das der Graph nicht enthält, wird mit ähnlichen Namen gemeldet. Mit `--semantic` kann eine Abfrage Konzepte wie `Device` und `Account` statt der Labels einer Quelle nennen. Beides gibt es seit 0.4.0; siehe [Ontologie](./ontology#semantic).
 
 ## Lese- und Schreibzugriff
 
 CLI-Abfragen sind standardmäßig schreibgeschützt. `--write` aktiviert Schreibvorgänge ausdrücklich. Jeweils ein Prozess besitzt ein Graphverzeichnis. Solange die App den Graphen geöffnet hat, werden CLI-Leseabfragen und Dashboard-Prüfungen über dieses Fenster geleitet. Schreibvorgänge und Synchronisierungen erfordern, dass der Graph dort geschlossen ist.
 
-Eine mit `--write` ausgeführte Anweisung stammt aus keiner Datenquelle, daher übernimmt `khonsu graph rebuild` sie nicht. Ab dem Release nach 0.3.0 wird jede solche Anweisung in `writes.jsonl` im Konfigurationsordner protokolliert (wann, welcher Graph, die Anweisung mit maskiertem Schlüsselmaterial und der Agent, der sie ausgeführt hat), damit sie sich finden und erneut schreiben lässt.
+Eine mit `--write` ausgeführte Anweisung stammt aus keiner Datenquelle, daher übernimmt `khonsu graph rebuild` sie nicht. Seit 0.4.0 wird jede solche Anweisung in `writes.jsonl` im Konfigurationsordner protokolliert (wann, welcher Graph, die Anweisung mit maskiertem Schlüsselmaterial und der Agent, der sie ausgeführt hat), damit sie sich finden und erneut schreiben lässt.

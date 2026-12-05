@@ -20,7 +20,7 @@ khonsu source add --db graphs/demo --plugin csv --name mixed \
 
 ## AWS
 
-从 0.3.0 之后的版本起，AWS 插件不再随应用附带，而是从[插件市场](./marketplace)安装：`khonsu plugin install aws --yes`。0.3.0 中它仍随应用附带。
+从 0.4.0 起，AWS 插件不再随应用附带，而是从[插件市场](./marketplace)安装：`khonsu plugin install aws --yes`。0.3.0 中它仍随应用附带。
 
 AWS 插件通过 AWS CLI 读取 VPC、子网、安全组、实例、负载均衡器与 IAM 角色。先安装和配置 AWS CLI，再使用自己的只读配置。`regions` 使用逗号分隔，例如 `us-east-1,eu-west-1`。
 
@@ -40,7 +40,7 @@ khonsu plugin sync --source aws-demo
 
 ## Neo4j 与 Cartography {#neo4j}
 
-从 0.3.0 之后的版本起，Neo4j 插件不再随应用附带，而是从[插件市场](./marketplace)安装：`khonsu plugin install neo4j --yes`。0.3.0 中它仍随应用附带。
+从 0.4.0 起，Neo4j 插件不再随应用附带，而是从[插件市场](./marketplace)安装：`khonsu plugin install neo4j --yes`。0.3.0 中它仍随应用附带。
 
 Neo4j 插件从 0.3.0 开始提供，通过 Neo4j 的 HTTP API 把数据库中的节点和关系复制到本地图，只发送读取查询。它的主要用途是配合 [Cartography](https://github.com/cartography-cncf/cartography)：Cartography 会把 AWS、GCP、Azure、Kubernetes、GitHub、Okta 等资源写入 Neo4j。任何 Neo4j 数据库都可以使用。
 

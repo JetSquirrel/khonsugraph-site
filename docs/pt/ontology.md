@@ -5,10 +5,6 @@ description: Diga o que os rótulos de um grafo significam com arquivos de ontol
 
 Os rótulos de um grafo dizem de onde vieram os registros: `Host`, `EntraUser`, `WazuhAgent`. A ontologia diz o que eles são: um `Device`, uma `Account`. Com ela, uma pergunta é feita com as mesmas palavras, quaisquer que sejam as fontes que montaram o grafo, e você ou um agente de IA pode descobrir se um grafo consegue respondê-la antes de escrever uma consulta.
 
-::: info Na próxima versão
-Os comandos de ontologia, `--semantic` e `--validate-only` chegam na versão seguinte à 0.3.0.
-:::
-
 A ontologia fica em arquivos, nunca no grafo. Um grafo guarda o que suas fontes de dados escreveram, e [`khonsu graph rebuild`](./troubleshooting#old-format) o refaz a partir delas, então o que estivesse só no grafo se perderia.
 
 ## Conceitos e mapeamentos {#files}

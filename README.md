@@ -47,7 +47,7 @@ The `hawdb-wasm-demo` project is a design and interaction reference only; the we
 
 ## Search and sharing metadata
 
-The homepage title, meta description and structured data (`WebSite`, `SoftwareApplication`, `FAQPage`) come from `metaTitle`, `metaDescription`, `steps` and `faq` in `scripts/home-content.mjs`. Documentation pages take their description from front matter; `docs/.vitepress/config.mts` adds canonical and language-alternate links, Open Graph and Twitter tags, and `TechArticle` and `BreadcrumbList` data. The sitemap repeats each page's language alternates. Headings that other pages link to carry explicit IDs (`## Title {#id}`) so anchors match in every language.
+The homepage title, meta description and structured data (`WebSite`, `SoftwareApplication`, `FAQPage`) come from `metaTitle`, `metaDescription`, `steps` and `faq` in `scripts/home-content.mjs`. Documentation pages take their description from front matter; `docs/.vitepress/config.mts` adds canonical and language-alternate links, Open Graph and Twitter tags, and `TechArticle` and `BreadcrumbList` data. The sitemap repeats each page's language alternates, and gives documentation pages a `lastmod` from the last commit that changed their source (VitePress `lastUpdated`), which also becomes `dateModified` and `article:modified_time`. Headings that other pages link to carry explicit IDs (`## Title {#id}`) so anchors match in every language.
 
 ## Deployment
 
@@ -65,7 +65,7 @@ Routing follows [Cloudflare's static HTML handling](https://developers.cloudflar
 
 ## Content provenance
 
-Product content comes from the app README, PRD, agent skill and CLI reference, plugin protocol, investigation and snapshot docs, and examples, as of KhonsuGraph 0.3.0 (HawDB 0.29.0). Downloads link to the releases listing without assuming a release asset exists. The logo and `.dash` samples are copied from the application repository. Update documentation when application behavior changes.
+Product content comes from the app README, PRD, agent skill and CLI reference, plugin protocol, investigation and snapshot docs, and examples, as of KhonsuGraph 0.4.0 (HawDB 0.41.0). Downloads link to the releases listing without assuming a release asset exists. The logo and `.dash` samples are copied from the application repository. Update documentation when application behavior changes.
 
 Each documentation page is also exported as Markdown; `/llms.txt` lists the guides in all nine languages. Full docs are available at `/docs/llms-full.txt` and under `/docs/<lang>/llms-full.txt` for `zh`, `ja`, `ko`, `fr`, `de`, `es`, `pt` and `ru`.
 

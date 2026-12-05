@@ -24,4 +24,4 @@ It is an independent project built on HawDB, released under Apache-2.0.
 
 Graph storage and query execution run on your computer. Source plugins contact the systems you configure. An external AI agent has its own data-handling settings; review those when sharing query results with it.
 
-These guides describe KhonsuGraph **0.3.0**, which pins HawDB to **0.29.0**. Path exploration, evidence, saved investigations, snapshots and the Neo4j plugin arrived in 0.3.0; an earlier release does not have them. Run `khonsu --version` to see what you have, and see the [source repository](https://github.com/JetSquirrel/KhonsuGraph).
+These guides describe KhonsuGraph **0.4.0**, which pins HawDB to **0.41.0**. The ontology, query checks, the plugin marketplace and person-only plugin approval arrived in 0.4.0; path exploration, evidence, saved investigations, snapshots and the Neo4j plugin in 0.3.0. Run `khonsu --version` to see what you have, and see the [source repository](https://github.com/JetSquirrel/KhonsuGraph).

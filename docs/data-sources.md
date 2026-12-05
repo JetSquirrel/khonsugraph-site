@@ -20,7 +20,7 @@ khonsu source add --db graphs/demo --plugin csv --name mixed \
 
 ## AWS
 
-From the release after 0.3.0, the AWS plugin is installed from the [marketplace](./marketplace) rather than shipped with the app: `khonsu plugin install aws --yes`. In 0.3.0 it ships with the app.
+Since 0.4.0, the AWS plugin is installed from the [marketplace](./marketplace) rather than shipped with the app: `khonsu plugin install aws --yes`. In 0.3.0 it ships with the app.
 
 The AWS plugin uses the AWS CLI to read VPCs, subnets, security groups, instances, load balancers and IAM roles. Install and configure the AWS CLI first, then use a read-only profile you control. `regions` is a comma-separated list, such as `us-east-1,eu-west-1`.
 
@@ -40,7 +40,7 @@ The <a href="/docs/samples/exposure.dash" download>AWS exposure dashboard</a> tr
 
 ## Neo4j and Cartography {#neo4j}
 
-From the release after 0.3.0, the Neo4j plugin is installed from the [marketplace](./marketplace) rather than shipped with the app: `khonsu plugin install neo4j --yes`. In 0.3.0 it ships with the app.
+Since 0.4.0, the Neo4j plugin is installed from the [marketplace](./marketplace) rather than shipped with the app: `khonsu plugin install neo4j --yes`. In 0.3.0 it ships with the app.
 
 The Neo4j plugin, added in 0.3.0, copies the nodes and relationships of a Neo4j database into a local graph over Neo4j's HTTP API. It sends read queries only. Its main use is [Cartography](https://github.com/cartography-cncf/cartography), which pulls AWS, GCP, Azure, Kubernetes, GitHub, Okta and more into Neo4j; any Neo4j database works.
 

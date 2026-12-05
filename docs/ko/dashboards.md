@@ -32,11 +32,11 @@ khonsu open overview.dash
 
 ## 플롯과 레이아웃
 
-플롯 유형에는 `table`, `bar`, `line`, `area`, `scatter`, `pie`, `map`, `card`, `text`, `graph`가 있습니다. `width`는 1–12열 범위입니다. 그래프 쿼리는 노드와 관계 전체를 반환하며, `caption`은 레이블로 표시할 노드 속성을 지정합니다. `group`은 속성 기준으로 노드를 그룹화할 수 있습니다.
+새 패널에는 `table`, `card`, `text`, `graph`를 사용합니다. 0.4.0부터 기존 대시보드의 `bar`, `line`, `area`, `scatter`, `pie`, `map` 패널은 쿼리 결과를 테이블로 표시합니다. `width`는 1–12열 범위입니다. 그래프 쿼리는 노드와 관계 전체를 반환하며, `caption`은 레이블로 표시할 노드 속성을 지정합니다. `group`은 속성 기준으로 노드를 그룹화할 수 있습니다.
 
 ## 공유 필터
 
-테이블 행, 막대, 그래프 노드가 필터를 구동할 수 있습니다. 다음 예제에서 테이블 쿼리는 `service`를 반환하고, 다른 쿼리는 `WHERE $service`를 사용합니다.
+테이블 행이나 그래프 노드가 필터를 구동할 수 있습니다(기존 `bar` 패널의 필터는 그 테이블을 통해 동작합니다). 다음 예제에서 테이블 쿼리는 `service`를 반환하고, 다른 쿼리는 `WHERE $service`를 사용합니다.
 
 ```hcl
 filter "service" {

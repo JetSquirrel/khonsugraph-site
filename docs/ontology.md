@@ -5,10 +5,6 @@ description: Say what a graph's labels mean with ontology and mapping files, che
 
 A graph's labels say where records came from: `Host`, `EntraUser`, `WazuhAgent`. The ontology says what they are: a `Device`, an `Account`. With it, a question can be asked in the same words whatever sources built the graph, and you or an AI agent can find out whether a graph can answer it before writing a query.
 
-::: info Coming in the next release
-The ontology commands, `--semantic` and `--validate-only` arrive in the release after 0.3.0.
-:::
-
 The ontology lives in files, never in the graph. A graph holds what its data sources wrote, and [`khonsu graph rebuild`](./troubleshooting#old-format) makes it again from them, so anything kept only in the graph would be lost.
 
 ## Concepts and mappings {#files}

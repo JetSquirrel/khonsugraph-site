@@ -32,11 +32,11 @@ khonsu open overview.dash
 
 ## Graphiques et mise en page
 
-Les types de graphique incluent `table`, `bar`, `line`, `area`, `scatter`, `pie`, `map`, `card`, `text` et `graph`. `width` s'étend sur 1 à 12 colonnes. Les requêtes de graphe renvoient des nœuds et des relations complets ; `caption` sélectionne la propriété de nœud affichée comme son libellé. `group` peut regrouper les nœuds par une propriété.
+Utilisez `table`, `card`, `text` et `graph` pour les nouveaux panneaux. Depuis la 0.4.0, les panneaux `bar`, `line`, `area`, `scatter`, `pie` et `map` des tableaux de bord existants affichent les résultats de leur requête sous forme de tableau. `width` s'étend sur 1 à 12 colonnes. Les requêtes de graphe renvoient des nœuds et des relations complets ; `caption` sélectionne la propriété de nœud affichée comme son libellé. `group` peut regrouper les nœuds par une propriété.
 
 ## Filtres partagés
 
-Une ligne de tableau, une barre ou un nœud de graphe peut piloter un filtre. Dans cet exemple, une requête de tableau renvoie `service`, et une autre requête utilise `WHERE $service` :
+Une ligne de tableau ou un nœud de graphe peut piloter un filtre (le filtre d'un panneau `bar` existant passe par son tableau). Dans cet exemple, une requête de tableau renvoie `service`, et une autre requête utilise `WHERE $service` :
 
 ```hcl
 filter "service" {

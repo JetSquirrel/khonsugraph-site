@@ -5,10 +5,6 @@ description: Mit Ontologie- und Mapping-Dateien festhalten, was die Labels eines
 
 Die Labels eines Graphen sagen, woher Datensätze kommen: `Host`, `EntraUser`, `WazuhAgent`. Die Ontologie sagt, was sie sind: ein `Device`, ein `Account`. Damit lässt sich eine Frage in denselben Begriffen stellen, egal aus welchen Quellen der Graph gebaut wurde, und Sie oder ein KI-Agent können vor dem Schreiben einer Abfrage herausfinden, ob ein Graph sie beantworten kann.
 
-::: info Im nächsten Release
-Die Ontologie-Befehle, `--semantic` und `--validate-only` kommen mit dem Release nach 0.3.0.
-:::
-
 Die Ontologie liegt in Dateien, nie im Graphen. Ein Graph enthält, was seine Datenquellen geschrieben haben, und [`khonsu graph rebuild`](./troubleshooting#old-format) baut ihn aus ihnen neu auf; was nur im Graphen stünde, ginge verloren.
 
 ## Konzepte und Mappings {#files}

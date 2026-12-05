@@ -5,9 +5,7 @@ description: KhonsuGraph-Plugins aus einem Marketplace per Namen finden, install
 
 Ein Marketplace listet Plugins nach Namen. Für jedes Plugin nennt er die Version, die deklarierten Berechtigungen und ein Paket pro Plattform mit seiner SHA-256. KhonsuGraph kann einen Marketplace aus einem lokalen Ordner, einem GitHub-Repository oder von einer HTTPS-Adresse lesen.
 
-::: info Im nächsten Release
-Der Marketplace kommt mit dem Release nach 0.3.0. Ab diesem Release ist CSV das einzige Plugin, das mit der App ausgeliefert wird. AWS und Neo4j werden wie SQL und DuckLocal aus dem offiziellen Marketplace installiert. In 0.3.0 werden AWS und Neo4j noch mit der App ausgeliefert.
-:::
+Seit 0.4.0 ist CSV das einzige Plugin, das mit der App ausgeliefert wird. AWS und Neo4j werden wie SQL und DuckLocal aus dem offiziellen Marketplace installiert. In 0.3.0 werden AWS und Neo4j noch mit der App ausgeliefert.
 
 ## Ein Plugin installieren {#install}
 

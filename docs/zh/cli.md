@@ -58,11 +58,11 @@ description: khonsu 命令行对每条命令都输出 JSON，方便 Claude Code 
 
 失败结果包含带 `kind`、`message` 和可选 `detail` 的 `error` 对象。解析 stdout 前先检查退出状态：1 表示执行错误，2 表示用法或仪表盘规格错误。
 
-从 0.3.0 之后的版本起，退出码 2 也表示查询[与图不符](./ontology#validate)（`invalid_query`），3 表示图中没有问题所涉及事物的记录（`not_investigable`），4 表示需要人来确认（`needs_confirmation`）。
+从 0.4.0 起，退出码 2 也表示查询[与图不符](./ontology#validate)（`invalid_query`），3 表示图中没有问题所涉及事物的记录（`not_investigable`），4 表示需要人来确认（`needs_confirmation`）。
 
 ## 批准由人来做 {#approval}
 
-从 0.3.0 之后的版本起，批准插件权限是人的决定。当 Agent 运行 `khonsu plugin install … --yes`、`plugin update` 或 `plugin approve` 时，插件会被安装或更新但不会被批准，命令以 4 退出，类型为 `needs_confirmation`，并列出这些插件。请让用户在应用中或在自己的终端里批准。KhonsuGraph 通过 `KHONSU_AGENT` 或 Claude Code、Codex、Cursor 和 Gemini CLI 设置的环境变量识别 Agent。
+从 0.4.0 起，批准插件权限是人的决定。当 Agent 运行 `khonsu plugin install … --yes`、`plugin update` 或 `plugin approve` 时，插件会被安装或更新但不会被批准，命令以 4 退出，类型为 `needs_confirmation`，并列出这些插件。请让用户在应用中或在自己的终端里批准。KhonsuGraph 通过 `KHONSU_AGENT` 或 Claude Code、Codex、Cursor 和 Gemini CLI 设置的环境变量识别 Agent。
 
 ## 审阅循环
 

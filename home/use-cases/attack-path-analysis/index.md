@@ -28,13 +28,14 @@ khonsu graph evidence names the source, plugin and write time behind each record
 
 ## Trace exposure in the saved AWS fixture.
 
-The application repository ships saved AWS CLI responses, so this runs offline. Run it from the root of a repository checkout.
+The AWS plugin comes from the marketplace, and its repository ships saved AWS CLI responses, so this runs offline. Run it with a khonsugraph-marketplace checkout beside you.
 
 ```sh
-# 01 — Import the saved AWS responses
+# 01 — Install the plugin and import the saved AWS responses
+$ khonsu plugin install aws --yes
 $ khonsu graph init graphs/aws
 $ khonsu source add --db graphs/aws --plugin aws --name aws-fixture \
-    -c "fixture_dir=$PWD/plugins/aws/tests/fixture" -c regions=us-east-1
+    -c "fixture_dir=$PWD/khonsugraph-marketplace/plugins/aws/tests/fixture" -c regions=us-east-1
 $ khonsu plugin sync --source aws-fixture
 
 # 02 — Ask the exposure rules

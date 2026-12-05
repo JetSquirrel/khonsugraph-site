@@ -16,7 +16,7 @@ const languageLinks = (current) => languages.map(([lang, item]) => `<a href="${p
 // Hero use-case links, in the order of `uses` in home-content.mjs. Each points to a localized docs
 // section; English points to its landing page where one exists.
 const useTargets = [
-  { docs: 'examples#attack-chain' },
+  { docs: 'examples#attack-chain', page: '/use-cases/mitre-attack-knowledge-graph/' },
   { docs: 'examples#aws-exposure', page: '/use-cases/attack-path-analysis/' },
   { docs: 'examples#blast-radius', page: '/use-cases/sre-dependency-analysis/' },
   { docs: 'examples#offshore-network' },

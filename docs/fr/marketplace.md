@@ -5,9 +5,7 @@ description: Trouvez, installez et mettez à jour les plugins KhonsuGraph par le
 
 Une marketplace liste des plugins par leur nom. Pour chaque plugin, elle indique la version, les permissions déclarées et un paquet par plateforme avec son SHA-256. KhonsuGraph peut lire une marketplace depuis un dossier local, un dépôt GitHub ou une adresse HTTPS.
 
-::: info Dans la prochaine version
-La marketplace arrive dans la version qui suit la 0.3.0. À partir de cette version, CSV est le seul plugin livré avec l'application. AWS et Neo4j s'installent depuis la marketplace officielle, comme SQL et DuckLocal. Dans la 0.3.0, AWS et Neo4j sont encore livrés avec l'application.
-:::
+Depuis la 0.4.0, CSV est le seul plugin livré avec l'application. AWS et Neo4j s'installent depuis la marketplace officielle, comme SQL et DuckLocal. Dans la 0.3.0, AWS et Neo4j sont encore livrés avec l'application.
 
 ## Installer un plugin {#install}
 

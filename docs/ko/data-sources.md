@@ -20,7 +20,7 @@ khonsu source add --db graphs/demo --plugin csv --name mixed \
 
 ## AWS
 
-0.3.0 다음 릴리스부터 AWS 플러그인은 앱에 포함되지 않으며 [마켓플레이스](./marketplace)에서 설치합니다: `khonsu plugin install aws --yes`. 0.3.0에서는 앱에 포함되어 있습니다.
+0.4.0부터 AWS 플러그인은 앱에 포함되지 않으며 [마켓플레이스](./marketplace)에서 설치합니다: `khonsu plugin install aws --yes`. 0.3.0에서는 앱에 포함되어 있습니다.
 
 AWS 플러그인은 AWS CLI를 사용해 VPC, 서브넷, 보안 그룹, 인스턴스, 로드 밸런서, IAM 역할을 읽습니다. 먼저 AWS CLI를 설치하고 구성한 뒤, 사용자가 관리하는 읽기 전용 프로파일을 사용하십시오. `regions`는 `us-east-1,eu-west-1`처럼 쉼표로 구분한 목록입니다.
 
@@ -40,7 +40,7 @@ khonsu plugin sync --source aws-demo
 
 ## Neo4j와 Cartography {#neo4j}
 
-0.3.0 다음 릴리스부터 Neo4j 플러그인은 앱에 포함되지 않으며 [마켓플레이스](./marketplace)에서 설치합니다: `khonsu plugin install neo4j --yes`. 0.3.0에서는 앱에 포함되어 있습니다.
+0.4.0부터 Neo4j 플러그인은 앱에 포함되지 않으며 [마켓플레이스](./marketplace)에서 설치합니다: `khonsu plugin install neo4j --yes`. 0.3.0에서는 앱에 포함되어 있습니다.
 
 0.3.0에서 추가된 Neo4j 플러그인은 Neo4j의 HTTP API를 통해 Neo4j 데이터베이스의 노드와 관계를 로컬 그래프로 복사합니다. 읽기 쿼리만 보냅니다. 주된 용도는 AWS, GCP, Azure, Kubernetes, GitHub, Okta 등을 Neo4j로 가져오는 [Cartography](https://github.com/cartography-cncf/cartography)이며, 어떤 Neo4j 데이터베이스든 사용할 수 있습니다.
 

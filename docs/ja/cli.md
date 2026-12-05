@@ -58,11 +58,11 @@ description: khonsu コマンドラインはすべてのコマンドで JSON を
 
 失敗時には、`kind` と `message`、および任意の `detail` を持つ `error` オブジェクトがあります。stdout を解釈する前に終了ステータスを確認してください。1 は実行エラー、2 は使用方法またはダッシュボード仕様のエラーを示します。
 
-0.3.0 の次のリリースからは、終了コード 2 はクエリが[グラフに合わない](./ontology#validate)こと（`invalid_query`）も表し、3 は質問の対象のレコードがグラフにないこと（`not_investigable`）、4 は人の確認が必要なこと（`needs_confirmation`）を表します。
+0.4.0 からは、終了コード 2 はクエリが[グラフに合わない](./ontology#validate)こと（`invalid_query`）も表し、3 は質問の対象のレコードがグラフにないこと（`not_investigable`）、4 は人の確認が必要なこと（`needs_confirmation`）を表します。
 
 ## 承認は人が行う {#approval}
 
-0.3.0 の次のリリースからは、プラグインの権限の承認は人が決めることになります。エージェントが `khonsu plugin install … --yes`、`plugin update`、`plugin approve` を実行すると、プラグインはインストールまたは更新されますが承認はされず、コマンドは種類 `needs_confirmation` で 4 を返して終了し、該当するプラグインを挙げます。アプリまたはご自身のターミナルで承認するよう、利用者に依頼してください。エージェントは `KHONSU_AGENT`、または Claude Code、Codex、Cursor、Gemini CLI が設定する環境変数から検出されます。
+0.4.0 からは、プラグインの権限の承認は人が決めることになります。エージェントが `khonsu plugin install … --yes`、`plugin update`、`plugin approve` を実行すると、プラグインはインストールまたは更新されますが承認はされず、コマンドは種類 `needs_confirmation` で 4 を返して終了し、該当するプラグインを挙げます。アプリまたはご自身のターミナルで承認するよう、利用者に依頼してください。エージェントは `KHONSU_AGENT`、または Claude Code、Codex、Cursor、Gemini CLI が設定する環境変数から検出されます。
 
 ## レビューループ
 

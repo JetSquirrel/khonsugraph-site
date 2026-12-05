@@ -20,7 +20,7 @@ khonsu source add --db graphs/demo --plugin csv --name mixed \
 
 ## AWS
 
-0.3.0 の次のリリースから、AWS プラグインはアプリに同梱されず、[マーケットプレイス](./marketplace)からインストールします: `khonsu plugin install aws --yes`。0.3.0 ではアプリに同梱されています。
+0.4.0 から、AWS プラグインはアプリに同梱されず、[マーケットプレイス](./marketplace)からインストールします: `khonsu plugin install aws --yes`。0.3.0 ではアプリに同梱されています。
 
 AWS プラグインは AWS CLI を使用して、VPC、サブネット、セキュリティグループ、インスタンス、ロードバランサー、IAM ロールを読み取ります。まず AWS CLI をインストールして設定し、その後、自分が管理する読み取り専用のプロファイルを使用してください。`regions` はカンマ区切りのリストで、たとえば `us-east-1,eu-west-1` です。
 
@@ -40,7 +40,7 @@ khonsu plugin sync --source aws-demo
 
 ## Neo4j と Cartography {#neo4j}
 
-0.3.0 の次のリリースから、Neo4j プラグインはアプリに同梱されず、[マーケットプレイス](./marketplace)からインストールします: `khonsu plugin install neo4j --yes`。0.3.0 ではアプリに同梱されています。
+0.4.0 から、Neo4j プラグインはアプリに同梱されず、[マーケットプレイス](./marketplace)からインストールします: `khonsu plugin install neo4j --yes`。0.3.0 ではアプリに同梱されています。
 
 Neo4j プラグインは 0.3.0 で追加され、Neo4j データベースのノードとリレーションシップを、Neo4j の HTTP API 経由でローカルのグラフにコピーします。送信するのは読み取りクエリのみです。主な用途は [Cartography](https://github.com/cartography-cncf/cartography) で、これは AWS、GCP、Azure、Kubernetes、GitHub、Okta などを Neo4j に取り込みます。どの Neo4j データベースでも使用できます。
 

@@ -32,11 +32,11 @@ khonsu open overview.dash
 
 ## 图表与布局
 
-支持 `table`、`bar`、`line`、`area`、`scatter`、`pie`、`map`、`card`、`text` 和 `graph`。`width` 占用 1–12 列。关系图查询需要返回完整节点和关系；`caption` 指定显示为节点标签的属性，`group` 可以按属性分组。
+新面板请使用 `table`、`card`、`text` 和 `graph`。从 0.4.0 起，已有仪表盘中的 `bar`、`line`、`area`、`scatter`、`pie` 和 `map` 面板以表格显示查询结果。`width` 占用 1–12 列。关系图查询需要返回完整节点和关系；`caption` 指定显示为节点标签的属性，`group` 可以按属性分组。
 
 ## 联动筛选
 
-表格行、柱形或图节点都可以驱动筛选器。以下片段中，表格查询返回 `service`，另一条查询使用 `WHERE $service`：
+表格行或图节点都可以驱动筛选器（已有的 `bar` 面板通过它的表格继续驱动筛选）。以下片段中，表格查询返回 `service`，另一条查询使用 `WHERE $service`：
 
 ```hcl
 filter "service" {

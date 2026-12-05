@@ -41,10 +41,11 @@ Neo4j Browser and Neo4j Bloom are products of Neo4j, Inc. This table lists only 
 
 ## Copy a Neo4j database into a local graph.
 
-The Neo4j plugin, added in 0.3.0, copies nodes and relationships over Neo4j's HTTP API and sends read queries only.
+The Neo4j plugin, added in 0.3.0 and installed from the marketplace since 0.4.0, copies nodes and relationships over Neo4j's HTTP API and sends read queries only.
 
 ```sh
 # 01 — Copy the database (HTTP port 7474, not bolt://)
+$ khonsu plugin install neo4j --yes
 $ khonsu graph init graphs/infra
 $ khonsu source add --db graphs/infra --plugin neo4j --name infra \
     -c url=http://127.0.0.1:7474 -c password=... --test
@@ -64,7 +65,7 @@ $ khonsu open graphs/infra
 
 ## When to keep using Neo4j Browser
 
-- You rely on Cypher that HawDB does not support: labels(), keys(), properties(), CALL db.*, SHOW, string concatenation with +, toLower, toUpper, or path variables outside shortestPath.
+- You rely on Cypher that HawDB does not support: keys(), properties(), CALL db.*, SHOW, toLower, toUpper, or path variables outside shortestPath.
 - You need several labels on one node. HawDB keeps one, and the rest in neo4j_labels.
 - You want to edit a shared, live database. KhonsuGraph works on a local copy and its plugin only reads from Neo4j.
 - Your reads return more than 100,000 rows; that is HawDB's execution ceiling.

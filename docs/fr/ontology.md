@@ -5,10 +5,6 @@ description: Dites ce que signifient les labels d'un graphe avec des fichiers d'
 
 Les labels d'un graphe disent d'où viennent les enregistrements : `Host`, `EntraUser`, `WazuhAgent`. L'ontologie dit ce qu'ils sont : un `Device`, un `Account`. Avec elle, une question se pose dans les mêmes mots quelles que soient les sources qui ont construit le graphe, et vous ou un agent IA pouvez savoir si un graphe peut y répondre avant d'écrire une requête.
 
-::: info Dans la prochaine version
-Les commandes d'ontologie, `--semantic` et `--validate-only` arrivent dans la version qui suit la 0.3.0.
-:::
-
 L'ontologie vit dans des fichiers, jamais dans le graphe. Un graphe contient ce que ses sources de données ont écrit, et [`khonsu graph rebuild`](./troubleshooting#old-format) le refait à partir d'elles : tout ce qui ne serait que dans le graphe serait perdu.
 
 ## Concepts et mappings {#files}

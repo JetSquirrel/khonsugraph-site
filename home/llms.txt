@@ -19,6 +19,7 @@
 
 - [Attack path analysis](https://khonsugraph.com/use-cases/attack-path-analysis/index.md): Trace attack paths from the internet to instances and IAM roles on your own machine. Open-source graph investigation with path walks and record-level evidence.
 - [Blast radius analysis](https://khonsugraph.com/use-cases/sre-dependency-analysis/index.md): Map service dependencies and find the blast radius of a failing service in a local graph. Open-source, with Cypher paths, graph algorithms and dashboards.
+- [ATT&CK knowledge graph](https://khonsugraph.com/use-cases/mitre-attack-knowledge-graph/index.md): Join MITRE ATT&CK with Sysmon logs in a local graph, map your labels to an ontology, and ask which processes indicate which techniques, in your own words.
 - [Neo4j Browser alternative](https://khonsugraph.com/compare/neo4j-browser-alternative/index.md): A free, open-source desktop alternative to Neo4j Browser for investigation: an embedded graph engine, path walks, record-level evidence and an agent CLI.
 
 ## Documentation
@@ -28,6 +29,7 @@
 - [llms-full.txt](https://khonsugraph.com/docs/llms-full.txt)
 - [Getting started](https://khonsugraph.com/docs/getting-started.md): install, create a graph, import a CSV
 - [Data sources](https://khonsugraph.com/docs/data-sources.md): CSV, AWS and Neo4j plugins, sync semantics
+- [Marketplace](https://khonsugraph.com/docs/marketplace.md): install, update and publish plugins by name
 - [Cypher & SQL](https://khonsugraph.com/docs/queries.md): supported Cypher, shortest paths, limits
 - [Investigations](https://khonsugraph.com/docs/investigations.md): explore paths, evidence, saved investigations, snapshots
 - [Graph analysis](https://khonsugraph.com/docs/analysis.md): PageRank, betweenness, communities, components
@@ -42,6 +44,7 @@
 - [llms-full.txt](https://khonsugraph.com/docs/zh/llms-full.txt)
 - [快速开始](https://khonsugraph.com/docs/zh/getting-started.md): 安装、创建图、导入 CSV
 - [数据源](https://khonsugraph.com/docs/zh/data-sources.md): CSV、AWS 与 Neo4j 插件，同步规则
+- [插件市场](https://khonsugraph.com/docs/zh/marketplace.md): 按名称安装、更新和发布插件
 - [Cypher 与 SQL](https://khonsugraph.com/docs/zh/queries.md): 支持的 Cypher、最短路径与限制
 - [调查](https://khonsugraph.com/docs/zh/investigations.md): 路径探索、证据、保存调查与快照
 - [图分析](https://khonsugraph.com/docs/zh/analysis.md): PageRank、介数中心性、社区与连通分量
@@ -56,6 +59,7 @@
 - [llms-full.txt](https://khonsugraph.com/docs/ja/llms-full.txt)
 - [はじめに](https://khonsugraph.com/docs/ja/getting-started.md): インストール、グラフの作成、CSV のインポート
 - [データソース](https://khonsugraph.com/docs/ja/data-sources.md): CSV、AWS、Neo4j プラグインと同期の仕組み
+- [マーケットプレイス](https://khonsugraph.com/docs/ja/marketplace.md): プラグインを名前でインストール、更新、公開
 - [Cypher と SQL](https://khonsugraph.com/docs/ja/queries.md): 対応する Cypher、最短経路、制限
 - [調査](https://khonsugraph.com/docs/ja/investigations.md): 経路探索、証拠、調査の保存、スナップショット
 - [グラフ分析](https://khonsugraph.com/docs/ja/analysis.md): PageRank、媒介中心性、コミュニティ、連結成分
@@ -70,6 +74,7 @@
 - [llms-full.txt](https://khonsugraph.com/docs/ko/llms-full.txt)
 - [시작하기](https://khonsugraph.com/docs/ko/getting-started.md): 설치, 그래프 생성, CSV 가져오기
 - [데이터 소스](https://khonsugraph.com/docs/ko/data-sources.md): CSV, AWS, Neo4j 플러그인과 동기화 방식
+- [마켓플레이스](https://khonsugraph.com/docs/ko/marketplace.md): 이름으로 플러그인 설치, 업데이트, 게시
 - [Cypher 및 SQL](https://khonsugraph.com/docs/ko/queries.md): 지원되는 Cypher, 최단 경로, 제한
 - [조사](https://khonsugraph.com/docs/ko/investigations.md): 경로 탐색, 증거, 조사 저장, 스냅샷
 - [그래프 분석](https://khonsugraph.com/docs/ko/analysis.md): PageRank, 매개 중심성, 커뮤니티, 연결 요소
@@ -84,6 +89,7 @@
 - [llms-full.txt](https://khonsugraph.com/docs/fr/llms-full.txt)
 - [Premiers pas](https://khonsugraph.com/docs/fr/getting-started.md): installation, création d’un graphe, import CSV
 - [Sources de données](https://khonsugraph.com/docs/fr/data-sources.md): plugins CSV, AWS et Neo4j, sémantique de synchronisation
+- [Marketplace](https://khonsugraph.com/docs/fr/marketplace.md): installer, mettre à jour et publier des plugins par nom
 - [Cypher et SQL](https://khonsugraph.com/docs/fr/queries.md): Cypher pris en charge, plus courts chemins, limites
 - [Investigations](https://khonsugraph.com/docs/fr/investigations.md): exploration de chemins, preuves, investigations enregistrées, instantanés
 - [Analyse de graphe](https://khonsugraph.com/docs/fr/analysis.md): PageRank, betweenness, communautés, composantes
@@ -98,6 +104,7 @@
 - [llms-full.txt](https://khonsugraph.com/docs/de/llms-full.txt)
 - [Erste Schritte](https://khonsugraph.com/docs/de/getting-started.md): Installation, Graph erstellen, CSV importieren
 - [Datenquellen](https://khonsugraph.com/docs/de/data-sources.md): CSV-, AWS- und Neo4j-Plugins, Synchronisierung
+- [Marketplace](https://khonsugraph.com/docs/de/marketplace.md): Plugins per Namen installieren, aktualisieren, veröffentlichen
 - [Cypher & SQL](https://khonsugraph.com/docs/de/queries.md): unterstütztes Cypher, kürzeste Pfade, Grenzen
 - [Untersuchungen](https://khonsugraph.com/docs/de/investigations.md): Pfade erkunden, Belege, gespeicherte Untersuchungen, Snapshots
 - [Graphanalyse](https://khonsugraph.com/docs/de/analysis.md): PageRank, Betweenness, Communities, Komponenten
@@ -112,6 +119,7 @@
 - [llms-full.txt](https://khonsugraph.com/docs/es/llms-full.txt)
 - [Primeros pasos](https://khonsugraph.com/docs/es/getting-started.md): instalación, crear un grafo, importar un CSV
 - [Fuentes de datos](https://khonsugraph.com/docs/es/data-sources.md): plugins de CSV, AWS y Neo4j, semántica de sincronización
+- [Marketplace](https://khonsugraph.com/docs/es/marketplace.md): instalar, actualizar y publicar plugins por nombre
 - [Cypher y SQL](https://khonsugraph.com/docs/es/queries.md): Cypher compatible, rutas más cortas, límites
 - [Investigaciones](https://khonsugraph.com/docs/es/investigations.md): explorar rutas, evidencia, investigaciones guardadas, instantáneas
 - [Análisis de grafos](https://khonsugraph.com/docs/es/analysis.md): PageRank, intermediación, comunidades, componentes
@@ -126,6 +134,7 @@
 - [llms-full.txt](https://khonsugraph.com/docs/pt/llms-full.txt)
 - [Primeiros passos](https://khonsugraph.com/docs/pt/getting-started.md): instalação, criar um grafo, importar um CSV
 - [Fontes de dados](https://khonsugraph.com/docs/pt/data-sources.md): plugins CSV, AWS e Neo4j, semântica de sincronização
+- [Marketplace](https://khonsugraph.com/docs/pt/marketplace.md): instalar, atualizar e publicar plugins pelo nome
 - [Cypher e SQL](https://khonsugraph.com/docs/pt/queries.md): Cypher compatível, caminhos mais curtos, limites
 - [Investigações](https://khonsugraph.com/docs/pt/investigations.md): explorar caminhos, evidências, investigações salvas, snapshots
 - [Análise de grafos](https://khonsugraph.com/docs/pt/analysis.md): PageRank, betweenness, comunidades, componentes
@@ -140,6 +149,7 @@
 - [llms-full.txt](https://khonsugraph.com/docs/ru/llms-full.txt)
 - [Начало работы](https://khonsugraph.com/docs/ru/getting-started.md): установка, создание графа, импорт CSV
 - [Источники данных](https://khonsugraph.com/docs/ru/data-sources.md): плагины CSV, AWS и Neo4j, правила синхронизации
+- [Маркетплейс](https://khonsugraph.com/docs/ru/marketplace.md): установка, обновление и публикация плагинов по имени
 - [Cypher и SQL](https://khonsugraph.com/docs/ru/queries.md): поддерживаемый Cypher, кратчайшие пути, ограничения
 - [Расследования](https://khonsugraph.com/docs/ru/investigations.md): исследование путей, доказательства, сохранённые расследования, снимки
 - [Анализ графов](https://khonsugraph.com/docs/ru/analysis.md): PageRank, посредничество, сообщества, компоненты

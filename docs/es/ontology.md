@@ -5,10 +5,6 @@ description: Indica qué significan las etiquetas de un grafo con archivos de on
 
 Las etiquetas de un grafo dicen de dónde vienen los registros: `Host`, `EntraUser`, `WazuhAgent`. La ontología dice qué son: un `Device`, una `Account`. Con ella, una pregunta se hace con las mismas palabras sean cuales sean las fuentes que construyeron el grafo, y, antes de escribir una consulta, tú o un agente de IA podéis averiguar si un grafo puede responderla.
 
-::: info En la próxima versión
-Los comandos de ontología, `--semantic` y `--validate-only` llegan en la versión posterior a 0.3.0.
-:::
-
 La ontología vive en archivos, nunca en el grafo. Un grafo contiene lo que escribieron sus fuentes de datos, y [`khonsu graph rebuild`](./troubleshooting#old-format) lo vuelve a construir a partir de ellas, así que lo que estuviera solo en el grafo se perdería.
 
 ## Conceptos y mapeos {#files}

@@ -58,11 +58,11 @@ Chaque commande imprime un objet JSON sur stdout ; `--pretty` l'indente. La prog
 
 Les échecs comportent un objet `error` avec `kind` et `message`, et éventuellement `detail`. Vérifiez le code de sortie avant d'interpréter stdout : 1 indique une erreur d'exécution ; 2 indique une erreur d'utilisation ou de spécification de tableau de bord.
 
-À partir de la version qui suit la 0.3.0, le code 2 signale aussi une requête qui [ne correspond pas au graphe](./ontology#validate) (`invalid_query`), 3 signifie que le graphe ne contient aucun enregistrement de ce dont parle la question (`not_investigable`), et 4 qu'une personne doit confirmer (`needs_confirmation`).
+Depuis la 0.4.0, le code 2 signale aussi une requête qui [ne correspond pas au graphe](./ontology#validate) (`invalid_query`), 3 signifie que le graphe ne contient aucun enregistrement de ce dont parle la question (`not_investigable`), et 4 qu'une personne doit confirmer (`needs_confirmation`).
 
 ## L'approbation revient à une personne {#approval}
 
-À partir de la version qui suit la 0.3.0, approuver les permissions d'un plugin est la décision d'une personne. Quand un agent exécute `khonsu plugin install … --yes`, `plugin update` ou `plugin approve`, le plugin est installé ou mis à jour mais pas approuvé, et la commande se termine avec le code 4 et le type `needs_confirmation`, en nommant les plugins. Demandez à la personne de les approuver dans l'application ou depuis son propre terminal. Un agent est détecté par `KHONSU_AGENT` ou par les variables que définissent Claude Code, Codex, Cursor et Gemini CLI.
+Depuis la 0.4.0, approuver les permissions d'un plugin est la décision d'une personne. Quand un agent exécute `khonsu plugin install … --yes`, `plugin update` ou `plugin approve`, le plugin est installé ou mis à jour mais pas approuvé, et la commande se termine avec le code 4 et le type `needs_confirmation`, en nommant les plugins. Demandez à la personne de les approuver dans l'application ou depuis son propre terminal. Un agent est détecté par `KHONSU_AGENT` ou par les variables que définissent Claude Code, Codex, Cursor et Gemini CLI.
 
 ## Une boucle de révision
 

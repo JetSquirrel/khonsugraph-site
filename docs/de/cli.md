@@ -58,11 +58,11 @@ Jeder Befehl gibt ein JSON-Objekt auf stdout aus; `--pretty` rückt es ein. Der 
 
 Fehlschläge enthalten ein `error`-Objekt mit `kind` und `message` sowie optional `detail`. Prüfen Sie den Exit-Status, bevor Sie stdout interpretieren: 1 bedeutet einen Ausführungsfehler; 2 bedeutet einen Fehler in der Nutzung oder in der Dashboard-Spezifikation.
 
-Ab dem Release nach 0.3.0 bedeutet Exit-Status 2 auch eine Abfrage, die [nicht zum Graphen passt](./ontology#validate) (`invalid_query`), 3, dass der Graph keine Datensätze zu einem Gegenstand der Frage enthält (`not_investigable`), und 4, dass ein Mensch bestätigen muss (`needs_confirmation`).
+Seit 0.4.0 bedeutet Exit-Status 2 auch eine Abfrage, die [nicht zum Graphen passt](./ontology#validate) (`invalid_query`), 3, dass der Graph keine Datensätze zu einem Gegenstand der Frage enthält (`not_investigable`), und 4, dass ein Mensch bestätigen muss (`needs_confirmation`).
 
 ## Die Genehmigung bleibt bei einem Menschen {#approval}
 
-Ab dem Release nach 0.3.0 ist die Genehmigung der Berechtigungen eines Plugins die Entscheidung eines Menschen. Führt ein Agent `khonsu plugin install … --yes`, `plugin update` oder `plugin approve` aus, wird das Plugin installiert oder aktualisiert, aber nicht genehmigt, und der Befehl endet mit 4 und der Art `needs_confirmation` und nennt die Plugins. Bitten Sie den Menschen, sie in der App oder im eigenen Terminal zu genehmigen. Ein Agent wird an `KHONSU_AGENT` oder an den Variablen erkannt, die Claude Code, Codex, Cursor und Gemini CLI setzen.
+Seit 0.4.0 ist die Genehmigung der Berechtigungen eines Plugins die Entscheidung eines Menschen. Führt ein Agent `khonsu plugin install … --yes`, `plugin update` oder `plugin approve` aus, wird das Plugin installiert oder aktualisiert, aber nicht genehmigt, und der Befehl endet mit 4 und der Art `needs_confirmation` und nennt die Plugins. Bitten Sie den Menschen, sie in der App oder im eigenen Terminal zu genehmigen. Ein Agent wird an `KHONSU_AGENT` oder an den Variablen erkannt, die Claude Code, Codex, Cursor und Gemini CLI setzen.
 
 ## Ein Überprüfungszyklus
 
