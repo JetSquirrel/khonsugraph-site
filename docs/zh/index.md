@@ -24,4 +24,4 @@ KhonsuGraph 是开源、本地优先的图调查桌面工作台，基于 HawDB �
 
 图数据在本机存储和查询。数据源插件会访问你配置的系统。外部 AI Agent 有自己的数据处理设置，将查询结果交给它之前，应了解相应设置。
 
-本文档依据 KhonsuGraph **0.3.0** 编写，该版本使用 **HawDB 0.29.0**。路径探索、证据、保存调查、快照和 Neo4j 插件从 0.3.0 开始提供，更早的版本没有这些功能。运行 `khonsu --version` 查看当前版本，或参阅[源码仓库](https://github.com/JetSquirrel/KhonsuGraph)。
+本文档依据 KhonsuGraph **0.4.0** 编写，该版本使用 **HawDB 0.41.0**。本体、查询检查、插件市场和只能由人完成的插件批准从 0.4.0 开始提供；路径探索、证据、保存调查、快照和 Neo4j 插件从 0.3.0 开始提供。运行 `khonsu --version` 查看当前版本，或参阅[源码仓库](https://github.com/JetSquirrel/KhonsuGraph)。

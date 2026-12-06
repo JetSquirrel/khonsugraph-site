@@ -56,14 +56,14 @@ Os valores de `-p` são interpretados como JSON quando possível, caso contrári
 
 ## Limitações atuais {#current-limitations}
 
-O KhonsuGraph 0.3.0 usa o HawDB 0.29.0, cujo Cypher difere de outros bancos de grafo:
+O KhonsuGraph 0.4.0 usa o HawDB 0.41.0, cujo Cypher difere de outros bancos de grafo:
 
-- `labels()`, `keys()`, `properties()`, `CALL db.*` e `SHOW` não são suportados. Use `khonsu schema` para metadados.
+- `labels(n)` funciona; `keys()`, `properties()`, `CALL db.*` e `SHOW` não são suportados. Use `khonsu schema` para metadados.
 - `count`, `sum`, `collect`, `min`, `max` e `avg` são os agregados suportados, também sobre expressões.
 - Uma leitura começa com `MATCH` ou `UNWIND`. Um `RETURN 1` sozinho não é analisado, e `OPTIONAL MATCH` não pode ser a primeira cláusula.
 - Padrões de comprimento variável exigem um tipo de relacionamento e nenhuma variável de relacionamento. Um padrão de relacionamento sem tipo funciona para apenas um salto.
 - Variáveis de caminho funcionam apenas em `shortestPath` e `allShortestPaths`.
-- Strings não podem ser concatenadas com `+`, e `toLower`, `toUpper`, `reduce`, `any`, `all`, `none` e `exists` não estão disponíveis.
+- Strings podem ser concatenadas com `+` e `reduce` funciona, mas `toLower`, `toUpper`, `any`, `all`, `none` e `exists` não estão disponíveis.
 - `CREATE` aceita um padrão por instrução. `LOAD CSV` está desativado; traga arquivos com uma [fonte de dados](./data-sources).
 - `IN` escalar, compreensões de lista, `json_value()` sobre texto JSON, datas e durações, e `SET` de propriedade de relacionamento são suportados.
 - Leituras têm um teto de execução de 100.000 linhas. `--max-rows` só limita as linhas exibidas após a execução, então use `LIMIT` na consulta também.
@@ -74,10 +74,10 @@ Um grafo gravado antes do HawDB 0.25, pelo KhonsuGraph 0.2.0 ou anterior, não p
 
 ## Verifique uma consulta ou pergunte com as palavras da ontologia {#semantic}
 
-`--validate-only` verifica uma instrução Cypher contra os rótulos, tipos de relação e padrões do grafo e não executa nada: um rótulo com erro de digitação, uma relação seguida no sentido contrário ou um padrão que o grafo não tem é relatado com nomes próximos. `--semantic` permite que uma consulta use conceitos como `Device` e `Account` em vez dos rótulos de uma fonte. Ambos chegam na versão seguinte à 0.3.0; veja [ontologia](./ontology#semantic).
+`--validate-only` verifica uma instrução Cypher contra os rótulos, tipos de relação e padrões do grafo e não executa nada: um rótulo com erro de digitação, uma relação seguida no sentido contrário ou um padrão que o grafo não tem é relatado com nomes próximos. `--semantic` permite que uma consulta use conceitos como `Device` e `Account` em vez dos rótulos de uma fonte. Ambos chegaram na 0.4.0; veja [ontologia](./ontology#semantic).
 
 ## Acesso de leitura e gravação
 
 As consultas da CLI são somente leitura por padrão. `--write` habilita gravações explicitamente. Um processo é dono de um diretório de grafo por vez. Enquanto o app tem o grafo aberto, as consultas de leitura da CLI e as verificações de painel passam por aquela janela. Gravações e sincronizações exigem o grafo fechado ali.
 
-Uma instrução executada com `--write` não está em nenhuma fonte de dados, então `khonsu graph rebuild` não a preserva. A partir da versão seguinte à 0.3.0, cada uma é registrada em `writes.jsonl` na pasta de configuração (quando, qual grafo, a instrução com o material de chaves mascarado e o agente que a executou), para que possa ser encontrada e escrita de novo.
+Uma instrução executada com `--write` não está em nenhuma fonte de dados, então `khonsu graph rebuild` não a preserva. Desde a 0.4.0, cada uma é registrada em `writes.jsonl` na pasta de configuração (quando, qual grafo, a instrução com o material de chaves mascarado e o agente que a executou), para que possa ser encontrada e escrita de novo.

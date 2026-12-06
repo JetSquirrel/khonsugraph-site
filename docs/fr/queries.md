@@ -56,14 +56,14 @@ Les valeurs de `-p` sont analysées comme du JSON lorsque c'est possible, sinon 
 
 ## Limitations actuelles {#current-limitations}
 
-KhonsuGraph 0.3.0 utilise HawDB 0.29.0, dont le Cypher diffère de celui d'autres bases de graphes :
+KhonsuGraph 0.4.0 utilise HawDB 0.41.0, dont le Cypher diffère de celui d'autres bases de graphes :
 
-- `labels()`, `keys()`, `properties()`, `CALL db.*` et `SHOW` ne sont pas pris en charge. Utilisez `khonsu schema` pour les métadonnées.
+- `labels(n)` fonctionne ; `keys()`, `properties()`, `CALL db.*` et `SHOW` ne sont pas pris en charge. Utilisez `khonsu schema` pour les métadonnées.
 - `count`, `sum`, `collect`, `min`, `max` et `avg` sont les agrégats pris en charge, y compris sur des expressions.
 - Une lecture commence par `MATCH` ou `UNWIND`. Un `RETURN 1` seul ne s'analyse pas, et `OPTIONAL MATCH` ne peut pas être la première clause.
 - Les motifs de longueur variable exigent un type de relation et aucune variable de relation. Un motif de relation sans type ne fonctionne que pour un saut.
 - Les variables de chemin ne fonctionnent qu'avec `shortestPath` et `allShortestPaths`.
-- Les chaînes de caractères ne peuvent pas être concaténées avec `+`, et `toLower`, `toUpper`, `reduce`, `any`, `all`, `none` et `exists` ne sont pas disponibles.
+- Les chaînes se concatènent avec `+` et `reduce` fonctionne, mais `toLower`, `toUpper`, `any`, `all`, `none` et `exists` ne sont pas disponibles.
 - `CREATE` prend un seul motif par instruction. `LOAD CSV` est désactivé ; importez les fichiers avec une [source de données](./data-sources).
 - `IN` scalaire, les compréhensions de listes, `json_value()` sur du texte JSON, les dates et les durées, et `SET` sur une propriété de relation sont pris en charge.
 - Les lectures ont un plafond d'exécution de 100 000 lignes. `--max-rows` ne limite que les lignes affichées après exécution, utilisez donc aussi `LIMIT` dans la requête.
@@ -74,10 +74,10 @@ Un graphe écrit avant HawDB 0.25, par KhonsuGraph 0.2.0 ou une version antérie
 
 ## Vérifier une requête, ou interroger avec les mots de l'ontologie {#semantic}
 
-`--validate-only` vérifie une instruction Cypher par rapport aux labels, types de relation et motifs du graphe, et n'exécute rien : un label mal orthographié, une relation suivie dans le mauvais sens ou un motif absent du graphe est signalé avec des noms proches. `--semantic` permet à une requête de nommer des concepts comme `Device` et `Account` au lieu des labels d'une source. Les deux arrivent dans la version qui suit la 0.3.0 ; voir [ontologie](./ontology#semantic).
+`--validate-only` vérifie une instruction Cypher par rapport aux labels, types de relation et motifs du graphe, et n'exécute rien : un label mal orthographié, une relation suivie dans le mauvais sens ou un motif absent du graphe est signalé avec des noms proches. `--semantic` permet à une requête de nommer des concepts comme `Device` et `Account` au lieu des labels d'une source. Les deux sont arrivés dans la 0.4.0 ; voir [ontologie](./ontology#semantic).
 
 ## Accès en lecture et en écriture
 
 Les requêtes CLI sont en lecture seule par défaut. `--write` active explicitement les écritures. Un seul processus possède un répertoire de graphe à la fois. Tant que l'application a le graphe ouvert, les requêtes de lecture de la CLI et les vérifications de tableau de bord passent par cette fenêtre. Les écritures et les synchronisations exigent que le graphe y soit fermé.
 
-Une instruction exécutée avec `--write` ne vient d'aucune source de données, donc `khonsu graph rebuild` ne la reprend pas. À partir de la version qui suit la 0.3.0, chacune est consignée dans `writes.jsonl` dans le dossier de configuration (quand, quel graphe, l'instruction avec les éléments de clé masqués, et l'agent qui l'a exécutée), pour pouvoir la retrouver et la réécrire.
+Une instruction exécutée avec `--write` ne vient d'aucune source de données, donc `khonsu graph rebuild` ne la reprend pas. Depuis la 0.4.0, chacune est consignée dans `writes.jsonl` dans le dossier de configuration (quand, quel graphe, l'instruction avec les éléments de clé masqués, et l'agent qui l'a exécutée), pour pouvoir la retrouver et la réécrire.

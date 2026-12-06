@@ -32,11 +32,11 @@ khonsu open overview.dash
 
 ## Diagramme und Layout
 
-Zu den Diagrammtypen gehören `table`, `bar`, `line`, `area`, `scatter`, `pie`, `map`, `card`, `text` und `graph`. `width` umfasst 1–12 Spalten. Graph-Abfragen geben ganze Knoten und Beziehungen zurück; `caption` wählt die Knoteneigenschaft aus, die als Label angezeigt wird. `group` kann Knoten nach einer Eigenschaft gruppieren.
+Verwenden Sie für neue Panels `table`, `card`, `text` und `graph`. Seit 0.4.0 zeigen `bar`-, `line`-, `area`-, `scatter`-, `pie`- und `map`-Panels bestehender Dashboards ihre Abfrageergebnisse als Tabelle. `width` umfasst 1–12 Spalten. Graph-Abfragen geben ganze Knoten und Beziehungen zurück; `caption` wählt die Knoteneigenschaft aus, die als Label angezeigt wird. `group` kann Knoten nach einer Eigenschaft gruppieren.
 
 ## Gemeinsame Filter
 
-Eine Tabellenzeile, ein Balken oder ein Graphknoten kann einen Filter steuern. In diesem Beispiel gibt eine Tabellenabfrage `service` zurück, und eine andere Abfrage verwendet `WHERE $service`:
+Eine Tabellenzeile oder ein Graphknoten kann einen Filter steuern (der Filter eines bestehenden `bar`-Panels läuft über dessen Tabelle). In diesem Beispiel gibt eine Tabellenabfrage `service` zurück, und eine andere Abfrage verwendet `WHERE $service`:
 
 ```hcl
 filter "service" {

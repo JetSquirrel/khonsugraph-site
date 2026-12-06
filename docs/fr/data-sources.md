@@ -20,7 +20,7 @@ khonsu source add --db graphs/demo --plugin csv --name mixed \
 
 ## AWS
 
-À partir de la version qui suit la 0.3.0, le plugin AWS s'installe depuis la [marketplace](./marketplace) au lieu d'être livré avec l'application : `khonsu plugin install aws --yes`. Dans la 0.3.0, il est livré avec l'application.
+Depuis la 0.4.0, le plugin AWS s'installe depuis la [marketplace](./marketplace) au lieu d'être livré avec l'application : `khonsu plugin install aws --yes`. Dans la 0.3.0, il est livré avec l'application.
 
 Le plugin AWS utilise l'AWS CLI pour lire les VPC, les sous-réseaux, les groupes de sécurité, les instances, les équilibreurs de charge et les rôles IAM. Installez et configurez d'abord l'AWS CLI, puis utilisez un profil en lecture seule que vous contrôlez. `regions` est une liste séparée par des virgules, par exemple `us-east-1,eu-west-1`.
 
@@ -40,7 +40,7 @@ Le <a href="/docs/samples/exposure.dash" download>tableau de bord d'exposition A
 
 ## Neo4j et Cartography {#neo4j}
 
-À partir de la version qui suit la 0.3.0, le plugin Neo4j s'installe depuis la [marketplace](./marketplace) au lieu d'être livré avec l'application : `khonsu plugin install neo4j --yes`. Dans la 0.3.0, il est livré avec l'application.
+Depuis la 0.4.0, le plugin Neo4j s'installe depuis la [marketplace](./marketplace) au lieu d'être livré avec l'application : `khonsu plugin install neo4j --yes`. Dans la 0.3.0, il est livré avec l'application.
 
 Le plugin Neo4j, ajouté dans la 0.3.0, copie les nœuds et les relations d'une base Neo4j dans un graphe local via l'API HTTP de Neo4j. Il n'envoie que des requêtes de lecture. Son usage principal est [Cartography](https://github.com/cartography-cncf/cartography), qui importe AWS, GCP, Azure, Kubernetes, GitHub, Okta et d'autres systèmes dans Neo4j ; toute base Neo4j fonctionne.
 

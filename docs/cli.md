@@ -58,11 +58,11 @@ Each command prints one JSON object on stdout; `--pretty` indents it. Sync progr
 
 Failures have an `error` object with `kind` and `message`, and optional `detail`. Check the exit status before interpreting stdout: 1 indicates an execution error; 2 indicates a usage or dashboard specification error.
 
-From the release after 0.3.0, exit 2 also means a query that [doesn't fit the graph](./ontology#validate) (`invalid_query`), 3 means the graph holds no records of something the question is about (`not_investigable`), and 4 means a person has to confirm (`needs_confirmation`).
+Since 0.4.0, exit 2 also means a query that [doesn't fit the graph](./ontology#validate) (`invalid_query`), 3 means the graph holds no records of something the question is about (`not_investigable`), and 4 means a person has to confirm (`needs_confirmation`).
 
 ## Approval stays with a person {#approval}
 
-From the release after 0.3.0, approving a plugin's permissions is a person's decision. When an agent runs `khonsu plugin install … --yes`, `plugin update` or `plugin approve`, the plugin is installed or updated but not approved, and the command exits 4 with kind `needs_confirmation`, naming the plugins. Ask the person to approve them in the app or from their own terminal. An agent is detected from `KHONSU_AGENT` or the variables Claude Code, Codex, Cursor and Gemini CLI set.
+Since 0.4.0, approving a plugin's permissions is a person's decision. When an agent runs `khonsu plugin install … --yes`, `plugin update` or `plugin approve`, the plugin is installed or updated but not approved, and the command exits 4 with kind `needs_confirmation`, naming the plugins. Ask the person to approve them in the app or from their own terminal. An agent is detected from `KHONSU_AGENT` or the variables Claude Code, Codex, Cursor and Gemini CLI set.
 
 ## A review loop
 

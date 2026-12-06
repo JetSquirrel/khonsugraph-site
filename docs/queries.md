@@ -56,14 +56,14 @@ khonsu query --db graphs/demo --cypher \
 
 ## Current limitations {#current-limitations}
 
-KhonsuGraph 0.3.0 uses HawDB 0.29.0, whose Cypher differs from other graph databases:
+KhonsuGraph 0.4.0 uses HawDB 0.41.0, whose Cypher differs from other graph databases:
 
-- `labels()`, `keys()`, `properties()`, `CALL db.*` and `SHOW` are not supported. Use `khonsu schema` for metadata.
+- `labels(n)` works; `keys()`, `properties()`, `CALL db.*` and `SHOW` are not supported. Use `khonsu schema` for metadata.
 - `count`, `sum`, `collect`, `min`, `max` and `avg` are the supported aggregates, also over expressions.
 - A read starts with `MATCH` or `UNWIND`. A bare `RETURN 1` does not parse, and `OPTIONAL MATCH` cannot be the first clause.
 - Variable-length patterns require a relationship type and no relationship variable. An untyped relationship pattern works for one hop only.
 - Path variables work only on `shortestPath` and `allShortestPaths`.
-- Strings cannot be concatenated with `+`, and `toLower`, `toUpper`, `reduce`, `any`, `all`, `none` and `exists` are not available.
+- Strings concatenate with `+` and `reduce` works, but `toLower`, `toUpper`, `any`, `all`, `none` and `exists` are not available.
 - `CREATE` takes one pattern per statement. `LOAD CSV` is switched off; bring files in with a [data source](./data-sources).
 - Scalar `IN`, list comprehensions, `json_value()` on JSON text, dates and durations, and relationship-property `SET` are supported.
 - Reads have a 100,000-row execution ceiling. `--max-rows` only limits displayed rows after execution, so use `LIMIT` in the query as well.
@@ -74,10 +74,10 @@ A graph written before HawDB 0.25, by KhonsuGraph 0.2.0 or earlier, cannot be re
 
 ## Check a query, or ask in the ontology's words {#semantic}
 
-`--validate-only` checks a Cypher statement against the graph's labels, relationship types and patterns and runs nothing: a misspelt label, a relationship followed the wrong way round or a pattern the graph doesn't hold is reported with close names. `--semantic` lets a query name concepts such as `Device` and `Account` instead of a source's labels. Both arrive in the release after 0.3.0; see [ontology](./ontology#semantic).
+`--validate-only` checks a Cypher statement against the graph's labels, relationship types and patterns and runs nothing: a misspelt label, a relationship followed the wrong way round or a pattern the graph doesn't hold is reported with close names. `--semantic` lets a query name concepts such as `Device` and `Account` instead of a source's labels. Both arrived in 0.4.0; see [ontology](./ontology#semantic).
 
 ## Read and write access
 
 CLI queries are read-only by default. `--write` explicitly enables writes. One process owns a graph directory at a time. While the app has the graph open, CLI read queries and dashboard checks route through that window. Writes and syncs require the graph to be closed there.
 
-A statement run with `--write` is in no data source, so `khonsu graph rebuild` doesn't carry it over. From the release after 0.3.0, each one is logged in `writes.jsonl` in the config folder (when, which graph, the statement with key material masked, and the agent that ran it), so it can be found and written again.
+A statement run with `--write` is in no data source, so `khonsu graph rebuild` doesn't carry it over. Since 0.4.0, each one is logged in `writes.jsonl` in the config folder (when, which graph, the statement with key material masked, and the agent that ran it), so it can be found and written again.

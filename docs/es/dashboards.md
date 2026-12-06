@@ -32,11 +32,11 @@ khonsu open overview.dash
 
 ## Gráficos y diseño
 
-Los tipos de gráfico incluyen `table`, `bar`, `line`, `area`, `scatter`, `pie`, `map`, `card`, `text` y `graph`. `width` abarca de 1 a 12 columnas. Las consultas de grafo devuelven nodos y relaciones completos; `caption` selecciona la propiedad del nodo que se muestra como su etiqueta. `group` puede agrupar nodos por una propiedad.
+Usa `table`, `card`, `text` y `graph` para los paneles nuevos. Desde 0.4.0, los gráficos `bar`, `line`, `area`, `scatter`, `pie` y `map` de paneles existentes muestran los resultados de su consulta como tabla. `width` abarca de 1 a 12 columnas. Las consultas de grafo devuelven nodos y relaciones completos; `caption` selecciona la propiedad del nodo que se muestra como su etiqueta. `group` puede agrupar nodos por una propiedad.
 
 ## Filtros compartidos
 
-Una fila de tabla, una barra o un nodo del grafo pueden activar un filtro. En este ejemplo, una consulta de tabla devuelve `service`, y otra consulta usa `WHERE $service`:
+Una fila de tabla o un nodo del grafo pueden activar un filtro (el filtro de un gráfico `bar` existente funciona a través de su tabla). En este ejemplo, una consulta de tabla devuelve `service`, y otra consulta usa `WHERE $service`:
 
 ```hcl
 filter "service" {

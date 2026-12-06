@@ -58,11 +58,11 @@ Cada comando imprime un objeto JSON en stdout; `--pretty` lo indenta. El progres
 
 Los fallos tienen un objeto `error` con `kind` y `message`, y un `detail` opcional. Comprueba el estado de salida antes de interpretar stdout: 1 indica un error de ejecución; 2 indica un error de uso o de especificación del panel.
 
-A partir de la versión posterior a 0.3.0, el código 2 también indica una consulta que [no encaja con el grafo](./ontology#validate) (`invalid_query`), 3 indica que el grafo no tiene registros de algo sobre lo que trata la pregunta (`not_investigable`) y 4 que una persona tiene que confirmar (`needs_confirmation`).
+Desde 0.4.0, el código 2 también indica una consulta que [no encaja con el grafo](./ontology#validate) (`invalid_query`), 3 indica que el grafo no tiene registros de algo sobre lo que trata la pregunta (`not_investigable`) y 4 que una persona tiene que confirmar (`needs_confirmation`).
 
 ## La aprobación es de una persona {#approval}
 
-A partir de la versión posterior a 0.3.0, aprobar los permisos de un plugin es decisión de una persona. Cuando un agente ejecuta `khonsu plugin install … --yes`, `plugin update` o `plugin approve`, el plugin se instala o se actualiza pero no se aprueba, y el comando termina con 4 y el tipo `needs_confirmation`, indicando los plugins. Pide a la persona que los apruebe en la aplicación o desde su propio terminal. Un agente se detecta por `KHONSU_AGENT` o por las variables que definen Claude Code, Codex, Cursor y Gemini CLI.
+Desde 0.4.0, aprobar los permisos de un plugin es decisión de una persona. Cuando un agente ejecuta `khonsu plugin install … --yes`, `plugin update` o `plugin approve`, el plugin se instala o se actualiza pero no se aprueba, y el comando termina con 4 y el tipo `needs_confirmation`, indicando los plugins. Pide a la persona que los apruebe en la aplicación o desde su propio terminal. Un agente se detecta por `KHONSU_AGENT` o por las variables que definen Claude Code, Codex, Cursor y Gemini CLI.
 
 ## Un ciclo de revisión
 

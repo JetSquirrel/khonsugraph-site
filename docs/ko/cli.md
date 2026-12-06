@@ -58,11 +58,11 @@ description: khonsu 명령줄은 모든 명령에서 JSON을 출력하므로 Cla
 
 실패 시에는 `kind`와 `message`, 그리고 선택적인 `detail`을 가진 `error` 객체가 있습니다. stdout을 해석하기 전에 종료 상태를 확인하십시오. 1은 실행 오류, 2는 사용법 또는 대시보드 명세 오류를 나타냅니다.
 
-0.3.0 다음 릴리스부터 종료 코드 2는 쿼리가 [그래프와 맞지 않음](./ontology#validate)(`invalid_query`)도 뜻하고, 3은 질문이 다루는 대상의 레코드가 그래프에 없음(`not_investigable`), 4는 사람의 확인이 필요함(`needs_confirmation`)을 뜻합니다.
+0.4.0부터 종료 코드 2는 쿼리가 [그래프와 맞지 않음](./ontology#validate)(`invalid_query`)도 뜻하고, 3은 질문이 다루는 대상의 레코드가 그래프에 없음(`not_investigable`), 4는 사람의 확인이 필요함(`needs_confirmation`)을 뜻합니다.
 
 ## 승인은 사람이 합니다 {#approval}
 
-0.3.0 다음 릴리스부터 플러그인 권한 승인은 사람이 결정합니다. 에이전트가 `khonsu plugin install … --yes`, `plugin update`, `plugin approve`를 실행하면 플러그인은 설치되거나 업데이트되지만 승인되지 않으며, 명령은 종류 `needs_confirmation`으로 4를 반환하며 종료하고 해당 플러그인을 알려 줍니다. 사용자에게 앱이나 자신의 터미널에서 승인해 달라고 요청하십시오. 에이전트는 `KHONSU_AGENT` 또는 Claude Code, Codex, Cursor, Gemini CLI가 설정하는 환경 변수로 감지합니다.
+0.4.0부터 플러그인 권한 승인은 사람이 결정합니다. 에이전트가 `khonsu plugin install … --yes`, `plugin update`, `plugin approve`를 실행하면 플러그인은 설치되거나 업데이트되지만 승인되지 않으며, 명령은 종류 `needs_confirmation`으로 4를 반환하며 종료하고 해당 플러그인을 알려 줍니다. 사용자에게 앱이나 자신의 터미널에서 승인해 달라고 요청하십시오. 에이전트는 `KHONSU_AGENT` 또는 Claude Code, Codex, Cursor, Gemini CLI가 설정하는 환경 변수로 감지합니다.
 
 ## 검토 루프
 

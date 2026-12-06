@@ -112,6 +112,68 @@ $ khonsu open examples/sre/blast_radius.dash`,
     related: [['Graph analysis guide', '/docs/analysis'], ['Blast radius example', '/docs/examples#blast-radius'], ['Dashboards guide', '/docs/dashboards'], ['Attack path analysis', '/use-cases/attack-path-analysis/'], ['CLI & AI agents', '/docs/cli']],
   },
   {
+    slug: 'use-cases/mitre-attack-knowledge-graph',
+    crumb: 'ATT&CK knowledge graph',
+    metaTitle: 'MITRE ATT&CK Knowledge Graph for Threat Hunting | KhonsuGraph',
+    metaDescription: 'Join MITRE ATT&CK with Sysmon logs in a local graph, map your labels to an ontology, and ask which processes indicate which techniques, in your own words.',
+    eyebrow: 'USE CASE · THREAT HUNTING',
+    h1: 'A MITRE ATT&CK knowledge graph you can query in your own words',
+    lead: 'Put ATT&CK techniques, groups and software in one local graph with the processes, hosts and accounts from your logs. An ontology says what each label means, so you, or an AI agent, can check whether the graph can answer a question before writing a query, and then ask it as "which techniques ran on which devices".',
+    capsEye: 'WHAT YOU CAN DO', capsTitle: 'From raw labels<br>to questions that mean something.',
+    capsLead: 'Each step is a khonsu command with JSON output. The ontology lives in files beside the graph, never inside it.',
+    caps: [
+      ['Join ATT&CK with your logs', 'The example builds techniques, tactics, mitigations, groups and software from the ATT&CK STIX bundle, and processes, hosts, users and addresses from two OTRF Sysmon recordings: 1,838 nodes and 20,591 relationships, with `INDICATES` from a process to each technique a rule matches.', 'Attack chain example', 'examples#attack-chain'],
+      ['Say what the labels mean', 'A mapping file says `Host` is a `Device` and `User` an `Account`; an ATT&CK pack adds `Technique`, `Tactic` and `Mitigation`. About twenty core concepts ship with the app, and nothing is written into the graph.', 'Concepts and mappings', 'ontology#files'],
+      ['Check before you query', '`khonsu graph ontology check` says, for each thing a question is about, whether the graph holds records of it. When something is missing it exits 3 with `not_investigable` and says why: `unknown_term`, `no_mapping` or `not_in_graph`.', 'Ask before you query', 'ontology#commands'],
+      ['Ask in the ontology\'s words', 'With `--semantic`, `(d:Device)` becomes the labels mapped to `Device` in this graph and `[:indicates]` the types mapped to `indicates`. The result shows the statement that ran and the unreviewed `drafts` it rests on.', 'Semantic queries', 'ontology#semantic'],
+    ],
+    walkEye: 'A REAL EXAMPLE', walkTitle: 'Credential dumping in<br>public Sysmon data.',
+    walkLead: 'The application repository builds this graph from public data and ships the ATT&CK pack and the mapping in `examples/security/ontology`. Run it from a repository checkout with KhonsuGraph 0.4.0 or later.',
+    terminal: 'attack-knowledge-graph', commands: `# 01 — Build the graph from ATT&CK and two Sysmon recordings
+$ sh examples/datasets/fetch.sh scratch/datasets/raw
+$ node examples/datasets/build.mjs security scratch/datasets/raw scratch/datasets/security
+$ khonsu graph init graphs/security
+$ khonsu source add --db graphs/security --plugin csv --name "security data" \\
+    -c 'nodes=[{"path":"'"$PWD"'/scratch/datasets/security/nodes.csv","label_column":"label","id_column":"id"}]' \\
+    -c 'edges=[{"path":"'"$PWD"'/scratch/datasets/security/edges.csv","type_column":"type","source_column":"source","target_column":"target","id_column":"id"}]'
+$ khonsu plugin sync --source security-data
+
+# 02 — Can this graph answer for accounts, devices and techniques?
+$ khonsu graph ontology check -d graphs/security \\
+    --entities account,device,technique --ontology examples/security/ontology
+
+# 03 — How do accounts reach techniques in this graph?
+$ khonsu graph ontology path --from Account --to Technique \\
+    -d graphs/security --ontology examples/security/ontology
+
+# 04 — Ask in the ontology's words
+$ khonsu query -d graphs/security --semantic --ontology examples/security/ontology \\
+    --cypher "MATCH (t:Technique)<-[:indicates]-(:Process)-[:runs_on]->(:Device) RETURN t.name, count(*) AS n"`,
+    terminalNote: 'Every command prints JSON an agent or a script can read.',
+    walkNotes: [
+      'Step 03 returns the Cypher pattern `(a:User)-[:STARTED]->(:Process)-[:INDICATES]->(b:Technique)`, ready for `MATCH`.',
+      'Step 04 runs as `MATCH (t:Technique)<-[:INDICATES]-(:Process)-[:RAN_ON]->(:Host) …` and counts LSASS Memory 23 times, Account Discovery once and Windows Remote Management once: the credential dumping and PowerShell remoting the two recordings captured.',
+      'The example mapping is a draft, so every answer lists it under `drafts`; an agent says so when it reports a finding.',
+    ],
+    limitsTitle: 'What it does not claim',
+    limits: [
+      'An `INDICATES` relationship means a process matched a rule for a technique. It is a lead, not proof the technique was used.',
+      'The rules come from the example\'s dataset script. KhonsuGraph joins the data you bring; it ships no detection rules of its own.',
+      'Ontology packs and mappings are files that you, a plugin or an agent write. Until a person sets `"status": "certified"`, answers list them under `drafts`.',
+      'The query checks read patterns with a scanner, not a parser. What they cannot read they leave alone rather than guess.',
+      'ATT&CK® is a registered trademark of The MITRE Corporation. KhonsuGraph is an independent project, not affiliated with MITRE.',
+    ],
+    faq: [
+      ['What is an ontology in KhonsuGraph?', 'A set of JSON files that says what a graph\'s labels and relationship types are: a `Host` label is a `Device`, a `RAN_ON` relationship is `runs_on`. About twenty core concepts ship with the app, such as `Account`, `Device`, `Process` and `IPAddress`, and domain packs such as the ATT&CK pack extend them.'],
+      ['Do I have to change my graph?', 'No. The ontology lives in files, never in the graph, so a graph rebuilt from its sources means the same thing. Pass a file or folder with `--ontology PATH`, or put files in the `ontology` folder of your config folder; plugins can ship their own.'],
+      ['Can an AI agent use it?', 'Yes. `khonsu graph ontology resolve host` tells an agent which labels a word means in this graph, `check` tells it when the graph cannot answer, and `query --semantic` reports the statement that actually ran, so a person can review it.'],
+      ['Does KhonsuGraph detect attacks?', 'No. It is a workbench for investigating data you bring. In the example, the links from processes to techniques come from rules in the dataset script, and each is a lead to check against the records behind it.'],
+      ['Which version has the ontology commands?', 'KhonsuGraph 0.4.0 and later, together with `--semantic` and `--validate-only`. Run `khonsu --version` to see what you have.'],
+      ['Is it free?', 'Yes. KhonsuGraph is open source under the Apache-2.0 license, with release packaging for Apple silicon macOS and 64-bit Windows.'],
+    ],
+    related: [['Ontology guide', '/docs/ontology'], ['Attack chain example', '/docs/examples#attack-chain'], ['Check a query before it runs', '/docs/ontology#validate'], ['Attack path analysis', '/use-cases/attack-path-analysis/'], ['CLI & AI agents', '/docs/cli']],
+  },
+  {
     slug: 'compare/neo4j-browser-alternative',
     crumb: 'Neo4j Browser alternative',
     metaTitle: 'Neo4j Browser Alternative for Local Graphs | KhonsuGraph',
@@ -140,7 +202,7 @@ $ khonsu open examples/sre/blast_radius.dash`,
       ],
     },
     walkEye: 'BRING YOUR NEO4J DATA', walkTitle: 'Copy a Neo4j database<br>into a local graph.',
-    walkLead: 'The Neo4j plugin, added in 0.3.0 and installed from the marketplace after it, copies nodes and relationships over Neo4j\'s HTTP API and sends read queries only.',
+    walkLead: 'The Neo4j plugin, added in 0.3.0 and installed from the marketplace since 0.4.0, copies nodes and relationships over Neo4j\'s HTTP API and sends read queries only.',
     terminal: 'neo4j-import', commands: `# 01 — Copy the database (HTTP port 7474, not bolt://)
 $ khonsu plugin install neo4j --yes
 $ khonsu graph init graphs/infra
@@ -159,7 +221,7 @@ $ khonsu open graphs/infra`,
     walkNotes: ['HawDB has one label per node. Each node takes one of its Neo4j labels, usually the rarest, and keeps all of them in `neo4j_labels`.', 'Run the sync again to refresh the copy; a full sync removes records that are gone from the source.'],
     limitsTitle: 'When to keep using Neo4j Browser',
     limits: [
-      'You rely on Cypher that HawDB does not support: `labels()`, `keys()`, `properties()`, `CALL db.*`, `SHOW`, string concatenation with `+`, `toLower`, `toUpper`, or path variables outside `shortestPath`.',
+      'You rely on Cypher that HawDB does not support: `keys()`, `properties()`, `CALL db.*`, `SHOW`, `toLower`, `toUpper`, or path variables outside `shortestPath`.',
       'You need several labels on one node. HawDB keeps one, and the rest in `neo4j_labels`.',
       'You want to edit a shared, live database. KhonsuGraph works on a local copy and its plugin only reads from Neo4j.',
       'Your reads return more than 100,000 rows; that is HawDB\'s execution ceiling.',

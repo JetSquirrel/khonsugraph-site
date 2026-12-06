@@ -5,9 +5,7 @@ description: 从插件市场按名称查找、安装和更新 KhonsuGraph 插件
 
 插件市场按名称列出插件，给出每个插件的版本、声明的权限，以及每个平台一个安装包及其 SHA-256。KhonsuGraph 可以从本地文件夹、GitHub 仓库或 HTTPS 地址读取插件市场。
 
-::: info 下一个版本提供
-插件市场将在 0.3.0 之后的版本中提供。从该版本起，随应用附带的插件只有 CSV；AWS 和 Neo4j 与 SQL、DuckLocal 一样，从官方插件市场安装。在 0.3.0 中，AWS 和 Neo4j 仍随应用附带。
-:::
+从 0.4.0 起，随应用附带的插件只有 CSV；AWS 和 Neo4j 与 SQL、DuckLocal 一样，从官方插件市场安装。在 0.3.0 中，AWS 和 Neo4j 仍随应用附带。
 
 ## 安装插件 {#install}
 

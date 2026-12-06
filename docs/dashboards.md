@@ -32,11 +32,11 @@ khonsu open overview.dash
 
 ## Plots and layout
 
-Plot types include `table`, `bar`, `line`, `area`, `scatter`, `pie`, `map`, `card`, `text` and `graph`. `width` spans 1–12 columns. Graph queries return whole nodes and relationships; `caption` selects the node property shown as its label. `group` can group nodes by a property.
+Use `table`, `card`, `text` and `graph` for new panels. Since 0.4.0, `bar`, `line`, `area`, `scatter`, `pie` and `map` panels in existing dashboards show their query results as tables. `width` spans 1–12 columns. Graph queries return whole nodes and relationships; `caption` selects the node property shown as its label. `group` can group nodes by a property.
 
 ## Shared filters
 
-A table row, bar or graph node can drive a filter. In this example, a table query returns `service`, and another query uses `WHERE $service`:
+A table row or graph node can drive a filter (a filter on an existing `bar` panel works through its table). In this example, a table query returns `service`, and another query uses `WHERE $service`:
 
 ```hcl
 filter "service" {

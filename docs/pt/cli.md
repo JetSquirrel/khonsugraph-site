@@ -58,11 +58,11 @@ Cada comando imprime um objeto JSON em stdout; `--pretty` o indenta. O progresso
 
 Falhas têm um objeto `error` com `kind` e `message`, e `detail` opcional. Verifique o status de saída antes de interpretar o stdout: 1 indica erro de execução; 2 indica erro de uso ou de especificação do painel.
 
-A partir da versão seguinte à 0.3.0, o código 2 também indica uma consulta que [não se encaixa no grafo](./ontology#validate) (`invalid_query`), 3 indica que o grafo não tem registros de algo de que trata a pergunta (`not_investigable`) e 4 que uma pessoa precisa confirmar (`needs_confirmation`).
+Desde a 0.4.0, o código 2 também indica uma consulta que [não se encaixa no grafo](./ontology#validate) (`invalid_query`), 3 indica que o grafo não tem registros de algo de que trata a pergunta (`not_investigable`) e 4 que uma pessoa precisa confirmar (`needs_confirmation`).
 
 ## A aprovação é de uma pessoa {#approval}
 
-A partir da versão seguinte à 0.3.0, aprovar as permissões de um plugin é decisão de uma pessoa. Quando um agente executa `khonsu plugin install … --yes`, `plugin update` ou `plugin approve`, o plugin é instalado ou atualizado, mas não aprovado, e o comando termina com 4 e o tipo `needs_confirmation`, citando os plugins. Peça à pessoa que os aprove no app ou no próprio terminal. Um agente é detectado por `KHONSU_AGENT` ou pelas variáveis que Claude Code, Codex, Cursor e Gemini CLI definem.
+Desde a 0.4.0, aprovar as permissões de um plugin é decisão de uma pessoa. Quando um agente executa `khonsu plugin install … --yes`, `plugin update` ou `plugin approve`, o plugin é instalado ou atualizado, mas não aprovado, e o comando termina com 4 e o tipo `needs_confirmation`, citando os plugins. Peça à pessoa que os aprove no app ou no próprio terminal. Um agente é detectado por `KHONSU_AGENT` ou pelas variáveis que Claude Code, Codex, Cursor e Gemini CLI definem.
 
 ## Um ciclo de revisão
 

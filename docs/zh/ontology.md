@@ -5,10 +5,6 @@ description: 用本体文件和映射文件说明图中标签的含义，检查�
 
 图的标签说明记录来自哪里：`Host`、`EntraUser`、`WazuhAgent`。本体说明它们是什么：一台 `Device`、一个 `Account`。有了本体，无论图由哪些数据源构建，同一个问题都可以用同样的词来问；你或 AI Agent 也能在写查询之前先确认这张图能否回答它。
 
-::: info 下一个版本提供
-本体命令、`--semantic` 和 `--validate-only` 将在 0.3.0 之后的版本中提供。
-:::
-
 本体保存在文件中，从不写入图。图只保存数据源写入的内容，[`khonsu graph rebuild`](./troubleshooting#old-format) 会从数据源重新生成它，所以只存在于图中的内容会丢失。
 
 ## 概念与映射 {#files}

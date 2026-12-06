@@ -5,9 +5,7 @@ description: Encontre, instale e atualize plugins do KhonsuGraph pelo nome a par
 
 Um marketplace lista plugins pelo nome. Para cada plugin, ele informa a versão, as permissões declaradas e um pacote por plataforma com seu SHA-256. O KhonsuGraph pode ler um marketplace a partir de uma pasta local, de um repositório no GitHub ou de um endereço HTTPS.
 
-::: info Na próxima versão
-O marketplace chega na versão seguinte à 0.3.0. A partir dela, o CSV é o único plugin que acompanha o app. AWS e Neo4j passam a ser instalados pelo marketplace oficial, como SQL e DuckLocal. Na 0.3.0, AWS e Neo4j ainda acompanham o app.
-:::
+Desde a 0.4.0, o CSV é o único plugin que acompanha o app. AWS e Neo4j são instalados pelo marketplace oficial, como SQL e DuckLocal. Na 0.3.0, AWS e Neo4j ainda acompanham o app.
 
 ## Instalar um plugin {#install}
 
