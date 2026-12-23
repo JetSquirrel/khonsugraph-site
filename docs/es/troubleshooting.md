@@ -19,7 +19,7 @@ Un proceso posee un directorio de grafo de HawDB. Las lecturas y las comprobacio
 
 ## El grafo informa old_format {#old-format}
 
-HawDB 0.25 cambió su formato de almacenamiento y no lee ningún grafo anterior, así que un grafo escrito por KhonsuGraph 0.2.0 o anterior no se abre y falla con el tipo `old_format`. `khonsu graph rebuild --db DIR` lo vuelve a crear a partir de sus fuentes de datos y conserva el directorio antiguo junto a él como `DIR.hawdb-old`. Todo lo escrito a mano en lugar de sincronizado no se traslada.
+HawDB 0.31 cambió su formato de almacenamiento y no lee ningún grafo anterior, así que un grafo escrito por KhonsuGraph 0.3.0 o anterior no se abre y falla con el tipo `old_format`. `khonsu graph rebuild --db DIR` lo vuelve a crear a partir de sus fuentes de datos y conserva el directorio antiguo junto a él como `DIR.hawdb-old`. Todo lo escrito a mano en lugar de sincronizado no se traslada.
 
 ## Un panel de grafo está vacío
 

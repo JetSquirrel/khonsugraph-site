@@ -70,7 +70,7 @@ KhonsuGraph 0.4.0 は HawDB 0.41.0 を使用しており、その Cypher は他�
 - ベクトル値は JSON の数値配列として返されます。列は `RETURN` の順序で返されますが、引き続き名前で読み取ってください。
 - `WHERE true` は Cypher では動作しますが、SQL では動作しません。
 
-HawDB 0.25 より前、つまり KhonsuGraph 0.2.0 以前に書き込まれたグラフは、このバージョンでは読み取れません。[トラブルシューティング](./troubleshooting#old-format) を参照してください。
+HawDB 0.31 より前、つまり KhonsuGraph 0.3.0 以前に書き込まれたグラフは、このバージョンでは読み取れません。[トラブルシューティング](./troubleshooting#old-format) を参照してください。
 
 ## クエリを確かめる、オントロジーの言葉で質問する {#semantic}
 

@@ -1,10 +1,12 @@
-# What the internet can reach in an AWS account, from the official AWS plugin.
-# Build the graph from the saved responses in plugins/aws/tests/fixture, or
+# What an AWS account's configuration opens to the internet, from the official
+# AWS plugin, installed from the marketplace. For explained findings, run `khonsu plugin analyze aws exposure`.
+# Build the graph from the saved responses in the AWS plugin's tests/fixture, or
 # from a real account with a read-only profile (see examples/README.md).
 plot "intro" {
   type  = "text"
   title = "Internet exposure"
   text  = "Security groups that let an address range in, the instances behind them, and the roles those instances can use. Pick a security group to narrow the graph."
+  width = 9
 }
 
 query "open_groups" {

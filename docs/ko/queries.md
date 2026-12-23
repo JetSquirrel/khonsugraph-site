@@ -70,7 +70,7 @@ KhonsuGraph 0.4.0은 HawDB 0.41.0을 사용하며, 그 Cypher는 다른 그래�
 - 벡터 값은 JSON 숫자 배열로 반환됩니다. 열은 `RETURN` 순서대로 반환되지만, 여전히 이름으로 읽으십시오.
 - `WHERE true`는 Cypher에서는 동작하지만 SQL에서는 동작하지 않습니다.
 
-HawDB 0.25 이전에, 즉 KhonsuGraph 0.2.0 이하에서 작성한 그래프는 이 버전에서 읽을 수 없습니다. [문제 해결](./troubleshooting#old-format)을 참고하십시오.
+HawDB 0.31 이전에, 즉 KhonsuGraph 0.3.0 이하에서 작성한 그래프는 이 버전에서 읽을 수 없습니다. [문제 해결](./troubleshooting#old-format)을 참고하십시오.
 
 ## 쿼리 확인하기, 온톨로지의 용어로 질문하기 {#semantic}
 

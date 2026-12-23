@@ -19,7 +19,7 @@ One process owns a HawDB graph directory. Reads and dashboard checks route throu
 
 ## The graph reports old_format {#old-format}
 
-HawDB 0.25 changed its storage format and reads no older graph, so a graph written by KhonsuGraph 0.2.0 or earlier fails to open with kind `old_format`. `khonsu graph rebuild --db DIR` makes it again from its data sources and keeps the old directory beside it as `DIR.hawdb-old`. Anything written by hand rather than synced is not carried over.
+HawDB 0.31 changed its storage format and reads no older graph, so a graph written by KhonsuGraph 0.3.0 or earlier fails to open with kind `old_format`. `khonsu graph rebuild --db DIR` makes it again from its data sources and keeps the old directory beside it as `DIR.hawdb-old`. Anything written by hand rather than synced is not carried over.
 
 ## A graph panel is empty
 

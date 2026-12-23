@@ -1,15 +1,15 @@
 ---
-description: 用 khonsu graph explore 追踪路径，查看每条记录背后的证据，保存调查，并在数据变化后复查结论。
+description: 用 khonsu graph explore 探索路径、查看记录的来源、保存调查，并在数据更新后核对结论。
 ---
 # 调查
 
-一次调查，是从某个起点沿着关系找到答案：哪条路径从互联网通向这台实例，一个服务故障会波及哪些服务，谁站在一家公司背后。KhonsuGraph 把四件事分开保存，方便日后复查：路径、路径上每条记录的证据、保存下来的调查，以及此后图里发生的变化。
+调查是指从某个节点出发，沿关系查找答案，例如互联网与某台实例之间的路径、某个服务故障的影响范围，或某家公司的关联人员。为便于日后核对，KhonsuGraph 会分别提供路径、每条记录的证据、已保存的调查，以及图数据的变化。
 
 这些命令从 KhonsuGraph 0.3.0 开始提供。运行 `khonsu --version` 查看当前版本。
 
-## 追踪路径 {#explore}
+## 探索路径 {#explore}
 
-`khonsu graph explore` 从一个或多个节点向外探索，不需要加载整张图。在窗口中，同样的操作是图画布上的 **Path Explorer**。
+`khonsu graph explore` 从一个或多个节点向外探索，不需要加载整张图。在窗口中，对应图画布上的 **路径探索**。
 
 ```sh
 khonsu graph explore --db graphs/aws \
@@ -85,7 +85,7 @@ khonsu investigate reopen web.investigation
 | `changed` | 有变化。`differences` 给出能说明的部分，但不是完整清单 |
 | `not_compared` | 图超过 200,000 个节点或关系，没有计算指纹，但数量一致 |
 
-变化后的答案不会悄悄替换保存的答案。`path_same` 说明路径是否仍然依赖同一批记录；`missing_seeds` 和 `target_missing` 列出已经消失的记录；`unsure` 列出在已变化的图上只能通过内部 ID 找到的记录；`incomplete_sources` 列出上次同步不完整的数据源。
+结果发生变化时，不会直接覆盖已保存的结果。`path_same` 说明路径是否仍然依赖同一批记录；`missing_seeds` 和 `target_missing` 列出已经消失的记录；`unsure` 列出在已变化的图上只能通过内部 ID 找到的记录；`incomplete_sources` 列出上次同步不完整的数据源。
 
 没有带来变化的重新同步，图仍然是 `unchanged`：比较范围包括标签、类型、端点和属性，不包括内部 ID 和同步时间。
 
@@ -93,7 +93,7 @@ khonsu investigate reopen web.investigation
 
 ## 快照与差异 {#snapshots}
 
-快照按稳定 ID 把图中的记录保存到文件，方便以后回答“什么变了”。快照需要手动创建，同步时不会自动生成。
+快照按稳定 ID 把图中的记录保存到文件，便于日后比较变化。快照需要手动创建，同步时不会自动生成。
 
 ```sh
 khonsu graph snapshot save monday.snapshot.json --db graphs/aws
@@ -116,11 +116,11 @@ khonsu graph snapshot check monday.snapshot.json --db graphs/aws
 
 ## 在窗口中
 
-在图画布上选中一个节点，用 **Path Explorer** 从它开始探索。**Save investigation…** 会保存当前筛选条件、上一次探索的起点、通往所选节点的路径以及当前标签页的查询。**Graph > Open investigation…** 或 `khonsu open web.investigation` 会在新标签页中重新打开调查。与保存时不同的地方会以警告的形式显示在画布上。
+在图画布上选中一个节点，使用 **路径探索** 从它开始探索。**保存调查…** 会保存当前筛选条件、上一次探索的起点、通往所选节点的路径以及当前标签页的查询。标题栏中的 **打开 > 打开调查…** 或 `khonsu open web.investigation` 会在新标签页中重新打开调查。与保存时不同的地方会以警告的形式显示在画布上。
 
 ## 限制
 
-- `khonsu graph explore` 和 `khonsu investigate` 需要图没有被占用。窗口打开该图时，它们会以 `locked` 失败，此时请使用窗口中的 Path Explorer。
+- `khonsu graph explore` 和 `khonsu investigate` 需要图没有被占用。窗口打开该图时，它们会以 `locked` 失败，此时请使用窗口中的路径探索。
 - 超过 200,000 个节点或关系的图无法创建快照，会以 `too_large` 失败。
 - 手动写入的记录没有稳定 ID，在差异中只计数，不做比较。
 - 窗口中暂时没有快照和差异视图。

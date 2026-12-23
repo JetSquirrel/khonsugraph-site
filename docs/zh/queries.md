@@ -70,7 +70,7 @@ KhonsuGraph 0.4.0 使用 HawDB 0.41.0，它的 Cypher 与其他图数据库有�
 - 向量返回为 JSON 数字数组。结果列按 `RETURN` 的顺序返回，但仍应按列名读取。
 - `WHERE true` 在 Cypher 中可用，在 SQL 中不可用。
 
-HawDB 0.25 之前写入的图（由 KhonsuGraph 0.2.0 及更早版本创建）无法被当前版本读取，见[常见问题](./troubleshooting#old-format)。
+HawDB 0.31 之前写入的图（由 KhonsuGraph 0.3.0 及更早版本创建）无法被当前版本读取，见[常见问题](./troubleshooting#old-format)。
 
 ## 检查查询，或用本体的词语提问 {#semantic}
 

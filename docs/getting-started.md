@@ -5,7 +5,7 @@ description: Install KhonsuGraph, create a graph and import a small CSV example.
 
 ## Install
 
-Find available packages on [GitHub Releases](https://github.com/JetSquirrel/KhonsuGraph/releases). The release workflow builds an Apple silicon macOS DMG and a 64-bit Windows ZIP. Windows packages are unsigned; the latest engine upgrade was validated on macOS, not Windows.
+Find available packages on [GitHub Releases](https://github.com/JetSquirrel/KhonsuGraph/releases). The release workflow builds an Apple silicon macOS DMG and a 64-bit Windows ZIP. Windows packages are unsigned.
 
 On macOS, open the DMG and copy the app into Applications. On Windows, extract the entire ZIP, preserving the `plugins` folder beside the executable.
 

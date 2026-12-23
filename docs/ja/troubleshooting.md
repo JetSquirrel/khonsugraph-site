@@ -19,7 +19,7 @@ Windows では、`khonsu.exe` を展開したパッケージの残りのファ�
 
 ## グラフが old_format を報告する {#old-format}
 
-HawDB 0.25 でストレージ形式が変わり、それより古いグラフは読み取れません。そのため、KhonsuGraph 0.2.0 以前に書き込まれたグラフは、kind `old_format` で開くのに失敗します。`khonsu graph rebuild --db DIR` はデータソースからグラフを作り直し、古いディレクトリを `DIR.hawdb-old` として隣に残します。同期ではなく手作業で書き込まれたものは引き継がれません。
+HawDB 0.31 でストレージ形式が変わり、それより古いグラフは読み取れません。そのため、KhonsuGraph 0.3.0 以前に書き込まれたグラフは、kind `old_format` で開くのに失敗します。`khonsu graph rebuild --db DIR` はデータソースからグラフを作り直し、古いディレクトリを `DIR.hawdb-old` として隣に残します。同期ではなく手作業で書き込まれたものは引き継がれません。
 
 ## グラフパネルが空になる
 

@@ -9,9 +9,9 @@ The [application repository](https://github.com/JetSquirrel/KhonsuGraph/tree/mai
 
 | Dashboard | Question | Source data | Graph |
 | --- | --- | --- | --- |
-| [Security attack chain](#attack-chain) | Which attack chain hides in noisy host logs? | MITRE ATT&CK and OTRF Security-Datasets | 1,838 nodes, 20,591 relationships |
-| [SRE blast radius](#blast-radius) | What does a failing service take down? | Google Online Boutique service manifests | 12 services, 16 call paths |
-| [Offshore company network](#offshore-network) | Who stands behind a set of companies? | ICIJ Offshore Leaks | 5,577 nodes, 6,515 relationships |
+| [Security attack chain](#attack-chain) | Which attack chain do the host logs show? | MITRE ATT&CK and OTRF Security-Datasets | 1,838 nodes, 20,591 relationships |
+| [SRE blast radius](#blast-radius) | Which services does a failure affect? | Google Online Boutique service manifests | 12 services, 16 call paths |
+| [Offshore company network](#offshore-network) | Who is connected to a set of companies? | ICIJ Offshore Leaks | 5,577 nodes, 6,515 relationships |
 | [Account trust network](#trust-network) | Which accounts do others warn about? | SNAP Bitcoin OTC ratings | 5,881 accounts, 35,592 ratings |
 | Renting near transit | Which homes are near an MTR station? | OpenStreetMap MTR data and Inside Airbnb Hong Kong | 5,730 nodes, 17,119 relationships |
 
@@ -62,11 +62,12 @@ The fetch script downloads public data. `$PWD` keeps the CSV paths absolute, whi
 
 For a cloud security engineer: what an AWS account's configuration opens to the internet, from an internet CIDR through security groups and load balancers to instances and the roles they assume.
 
-The AWS plugin's saved AWS CLI responses are in the [khonsugraph-marketplace](https://github.com/JetSquirrel/khonsugraph-marketplace) repository. With a checkout of it beside the app repository, run from the app repository's root:
+The marketplace repository contains saved AWS CLI responses, and the dashboard is in the app repository. Run from the root of the app repository:
 
 ```sh
-khonsu graph init graphs/aws
+git clone https://github.com/JetSquirrel/khonsugraph-marketplace ../khonsugraph-marketplace
 khonsu plugin install aws --yes
+khonsu graph init graphs/aws
 khonsu source add --db graphs/aws --plugin aws --name aws-fixture \
   -c "fixture_dir=$PWD/../khonsugraph-marketplace/plugins/aws/tests/fixture" -c regions=us-east-1
 khonsu plugin sync --source aws-fixture
@@ -77,4 +78,4 @@ khonsu open examples/aws/exposure.dash
 
 You can also <a href="/docs/samples/exposure.dash" download>download the exposure dashboard</a>. It requires the imported AWS graph.
 
-From 0.3.0, `khonsu plugin analyze aws exposure --db graphs/aws` reports findings with the rule and fields behind each, and `khonsu graph explore` traces the path. See [investigations](./investigations).
+`khonsu plugin analyze aws exposure --db graphs/aws` reports findings with the rule and fields behind each, and `khonsu graph explore` traces the path. See [investigations](./investigations).

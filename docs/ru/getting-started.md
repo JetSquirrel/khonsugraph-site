@@ -5,7 +5,7 @@ description: Установите KhonsuGraph, создайте граф и им
 
 ## Установка
 
-Готовые пакеты доступны в [GitHub Releases](https://github.com/JetSquirrel/KhonsuGraph/releases). В процессе выпуска собираются DMG для macOS на Apple silicon и ZIP для 64-битной Windows. Пакеты для Windows не подписаны; последнее обновление движка проверялось на macOS, а не на Windows.
+Готовые пакеты доступны в [GitHub Releases](https://github.com/JetSquirrel/KhonsuGraph/releases). В процессе выпуска собираются DMG для macOS на Apple silicon и ZIP для 64-битной Windows. Пакеты для Windows не подписаны.
 
 В macOS откройте DMG и скопируйте приложение в папку Applications. В Windows распакуйте ZIP целиком, сохранив папку `plugins` рядом с исполняемым файлом.
 

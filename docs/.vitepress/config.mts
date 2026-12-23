@@ -130,7 +130,7 @@ const search = Object.fromEntries(localeCodes.filter(code => code !== 'en').map(
 }}]))
 
 export default defineConfig({
-  title: 'KhonsuGraph Docs', description: 'Guides for KhonsuGraph, the open-source, local-first graph investigation workbench: Cypher and SQL queries, path exploration, evidence, graph analysis and dashboards.',
+  title: 'KhonsuGraph Docs', description: 'Guides for KhonsuGraph, the open-source, local-first graph investigation app: Cypher and SQL queries, path exploration, evidence, graph analysis and dashboards.',
   base: '/docs/', outDir: '../dist/site/docs', cleanUrls: true, ignoreDeadLinks: false, lastUpdated: true,
   head: [
     ['link', {rel:'icon', href:'/assets/logo.png'}],

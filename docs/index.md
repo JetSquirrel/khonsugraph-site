@@ -1,9 +1,9 @@
 ---
-description: Documentation for KhonsuGraph, the open-source desktop workbench for graph investigation. Query in Cypher and SQL, trace paths, cite evidence and build dashboards.
+description: Documentation for KhonsuGraph, the open-source desktop app for graph investigation. Query in Cypher and SQL, trace paths, cite evidence and build dashboards.
 ---
 # KhonsuGraph documentation
 
-KhonsuGraph is an open-source, local-first desktop workbench for graph investigation, built on HawDB. Bring data in through plugins, query relationships in Cypher or tables in PostgreSQL-dialect SQL, follow paths on a graph canvas, keep the evidence behind each record, and turn the result into a dashboard.
+KhonsuGraph is an open-source, local-first desktop app for graph investigation, built on HawDB. Import data through plugins, query relationships in Cypher or tables in PostgreSQL-dialect SQL, explore paths on a graph canvas, check the source of each record, and share results as dashboards.
 
 It is an independent project built on HawDB, released under Apache-2.0.
 

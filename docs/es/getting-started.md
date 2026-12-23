@@ -5,7 +5,7 @@ description: Instala KhonsuGraph, crea un grafo e importa un pequeño ejemplo en
 
 ## Instalación
 
-Encuentra los paquetes disponibles en [GitHub Releases](https://github.com/JetSquirrel/KhonsuGraph/releases). El flujo de publicación genera un DMG para macOS en Apple silicon y un ZIP de 64 bits para Windows. Los paquetes de Windows no están firmados; la última actualización del motor se validó en macOS, no en Windows.
+Encuentra los paquetes disponibles en [GitHub Releases](https://github.com/JetSquirrel/KhonsuGraph/releases). El flujo de publicación genera un DMG para macOS en Apple silicon y un ZIP de 64 bits para Windows. Los paquetes de Windows no están firmados.
 
 En macOS, abre el DMG y copia la aplicación a Applications. En Windows, extrae todo el ZIP y conserva la carpeta `plugins` junto al ejecutable.
 

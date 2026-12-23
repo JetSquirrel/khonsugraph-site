@@ -70,7 +70,7 @@ KhonsuGraph 0.4.0 verwendet HawDB 0.41.0, dessen Cypher sich von anderen Graphda
 - Vektorwerte werden als JSON-Zahlenarrays zurückgegeben. Spalten kommen in der Reihenfolge des `RETURN` zurück; lesen Sie sie dennoch über ihren Namen.
 - `WHERE true` funktioniert in Cypher, aber nicht in SQL.
 
-Ein Graph, der vor HawDB 0.25 geschrieben wurde, also von KhonsuGraph 0.2.0 oder früher, kann von dieser Version nicht gelesen werden; siehe [Fehlerbehebung](./troubleshooting#old-format).
+Ein Graph, der vor HawDB 0.31 geschrieben wurde, also von KhonsuGraph 0.3.0 oder früher, kann von dieser Version nicht gelesen werden; siehe [Fehlerbehebung](./troubleshooting#old-format).
 
 ## Eine Abfrage prüfen oder in den Begriffen der Ontologie fragen {#semantic}
 
