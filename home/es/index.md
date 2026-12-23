@@ -2,94 +2,86 @@
 
 Sigue las conexiones. Descubre la evidencia.
 
-Un banco de trabajo de investigación con grafos, open source y local-first, para seguridad, infraestructura y más allá. Sigue las conexiones en grafos HawDB con Cypher y SQL, conecta tus datos y crea paneles con tu agente de IA.
+KhonsuGraph es una aplicación de escritorio open source para investigar con grafos, construida sobre HawDB. Importa tus datos, consúltalos con Cypher o SQL, encuentra rutas entre registros y comparte los resultados en paneles.
 
-## UNA HISTORIA DE EXPLORACIÓN
+## Nuestro enfoque
 
-La historia de explorar lo desconocido también es la historia de seguir rastros.
+Desde seguir huellas hasta analizar datos, siempre hemos encontrado respuestas conectando pistas.
 
-### LA ANTIGUA NATURALEZA SALVAJE — Los cazadores seguían rastros.
+### Prehistoria — Los cazadores seguían huellas
 
-En una naturaleza sin mapas, los cazadores leían las huellas en el suelo, las ramas rotas y los rastros que dejaban los animales.
+Los cazadores interpretaban pisadas, ramas rotas y otras señales para saber hacia dónde había ido un animal.
 
-Una huella sola dice poco. Unida a la siguiente, esas huellas revelan un camino: por dónde ha pasado un animal y hacia dónde podría ir.
+Las huellas conectadas muestran una dirección.
 
-Conecta los rastros. Una dirección empieza a emerger.
+### Antiguo Egipto — Los viajeros usaban la luz de la luna
 
-### EL ANTIGUO EGIPTO — Los viajeros miraban la luna.
+Jonsu es el dios de la luna del antiguo Egipto. Su nombre significa «viajero» y de él procede el nombre de KhonsuGraph.
 
-En la mitología del antiguo Egipto, Khonsu es el dios de la luna, los viajes y la protección. Su nombre significa «viajero», y evoca el recorrido de la luna por el cielo nocturno.
+La luz de la luna ayudaba a los viajeros a orientarse de noche.
 
-Cuando cae el sol, la luz de la luna muestra a los viajeros un camino entre la oscuridad.
+### Era de los descubrimientos — Los navegantes leían las estrellas
 
-La oscuridad no significa que no haya camino. Solo que aún está por encontrar.
+Los navegantes fijaban el rumbo según la posición de las estrellas, los vientos, las corrientes y los cuadernos de bitácora.
 
-### LA ERA DE LAS EXPLORACIONES — Los exploradores seguían las estrellas.
+Las estrellas conectadas formaron cartas para navegar.
 
-En busca de especias y rutas marítimas hacia Oriente, los navegantes se adentraban en aguas desconocidas.
+### Hoy — Los analistas siguen datos
 
-Leían la posición de las estrellas junto con los vientos, las corrientes y los registros de viaje para orientarse en mar abierto.
+Los analistas buscan pistas en registros, activos, identidades y transacciones.
 
-Una estrella solitaria es solo un punto de luz. Conectadas, las estrellas se convierten en una carta para navegar.
+Los datos conectados muestran el panorama completo de un incidente.
 
-### HOY — Seguimos rastros digitales.
+KhonsuGraph aplica el mismo método al análisis de datos: Conecta pistas, encuentra la verdad
 
-Hoy, los cazadores de amenazas siguen rastros por el mundo digital. Su oscuridad se esconde en cantidades ingentes de datos.
+KhonsuGraph. Creado para cazadores.
 
-Los analistas de seguridad reconstruyen ataques a partir de registros. Los SRE trazan dependencias entre servicios para localizar causas raíz y entender su impacto. Los auditores siguen transacciones y relaciones entre entidades para descubrir anomalías y riesgos.
-
-Eventos, activos e identidades en apariencia inconexos revelan su historia a través de sus conexiones.
-
-De las huellas en la naturaleza a las cartas del cielo nocturno y a las redes de relaciones digitales, siempre hemos hecho lo mismo: Conectar pistas. Encontrar la verdad.
-
-Esto es KhonsuGraph. Creado para cazadores.
-
-- **Cazadores de amenazas**: Traza rutas de ataque y amenazas.
-- **SRE**: Traza causas raíz y dependencias.
-- **Investigadores de fraude**: Traza transacciones anómalas y vínculos ocultos.
-- **Investigadores**: Explora patrones en redes complejas.
+- **Analistas de seguridad**: Analizan rutas de ataque y amenazas.
+- **SRE**: Encuentran causas raíz y dependencias entre servicios.
+- **Investigadores de fraude**: Detectan transacciones inusuales y vínculos ocultos.
+- **Investigadores**: Estudian la estructura de redes complejas.
 
 KhonsuGraph — Built for Hunters. Creado para cazadores.
 
-## Conecta tus fuentes
+## Conexión de fuentes de datos
 
 Importa nodos y relaciones desde CSV, sincroniza recursos de AWS, copia una base de datos Neo4j o Cartography, o escribe un plugin para tu propio sistema.
 
 [Fuentes de datos](https://khonsugraph.com/docs/es/data-sources)
 
-## Pregunta en Cypher o SQL
+## Consultas en Cypher y SQL
 
-Inspecciona el esquema, escribe una consulta y ve los resultados como tabla o como grafo que puedes explorar.
+Explora el esquema, escribe consultas y consulta los resultados como tabla o como grafo.
 
-[Consulta tu grafo](https://khonsugraph.com/docs/es/queries)
+[Guía de consultas](https://khonsugraph.com/docs/es/queries)
 
-## Sigue la ruta
+## Búsqueda de rutas
 
-Recorre hacia fuera desde cualquier nodo, limitado por saltos y tipos de relación, y obtén la ruta con menos saltos hasta un objetivo.
+Explora desde cualquier nodo, filtra por número de saltos y tipo de relación, y encuentra la ruta más corta hasta un objetivo.
 
-[Traza una ruta](https://khonsugraph.com/docs/es/investigations)
+[Exploración de rutas](https://khonsugraph.com/docs/es/investigations)
 
-## Encuentra lo importante
+## Algoritmos de grafos
 
-Clasifica nodos con PageRank y betweenness, encuentra comunidades y componentes, y mide rutas más cortas. Los resultados coinciden con networkx.
+Clasifica nodos con PageRank e intermediación, detecta comunidades y componentes conexas, y calcula las rutas más cortas. Los resultados coinciden con networkx.
 
-[Analiza el grafo](https://khonsugraph.com/docs/es/analysis)
+[Análisis de grafos](https://khonsugraph.com/docs/es/analysis)
 
-## Conserva la evidencia
+## Origen de los datos
 
-Cada registro indica qué fuente lo escribió y cuándo. Guarda una investigación, vuelve a abrirla tras cambiar los datos y comprueba si la conclusión sigue siendo válida.
+Cada registro indica su fuente y cuándo se escribió. Guarda una investigación y vuelve a abrirla cuando cambien los datos para comprobar tus conclusiones.
 
-[Guarda una investigación](https://khonsugraph.com/docs/es/investigations#saved-investigations)
+[Investigaciones guardadas](https://khonsugraph.com/docs/es/investigations#saved-investigations)
 
-## Comparte el hallazgo
+## Paneles
 
-Convierte consultas en un archivo .dash de texto plano con paneles de grafo, gráficos, tablas y filtros compartidos.
+Combina grafos, gráficos, tablas y filtros compartidos en un archivo .dash de texto plano, fácil de compartir.
 
-[Crea un panel](https://khonsugraph.com/docs/es/dashboards)
+[Guía de paneles](https://khonsugraph.com/docs/es/dashboards)
 
 ## ¿Qué es KhonsuGraph?
 
-KhonsuGraph es un banco de trabajo de escritorio gratuito y open source para grafos HawDB locales. Combina consultas Cypher y SQL con dialecto PostgreSQL, un lienzo de grafo, plugins de fuentes de datos y paneles en texto plano.
+KhonsuGraph es una app de escritorio gratuita y open source para trabajar con grafos HawDB locales. Incluye consultas Cypher y SQL con dialecto PostgreSQL, un lienzo de grafo, plugins de fuentes de datos y paneles en texto plano.
 
 ## ¿Mi grafo sale de mi equipo?
 
@@ -97,7 +89,7 @@ El almacenamiento y las consultas se quedan en tu ordenador. Los plugins de fuen
 
 ## ¿Qué plataformas son compatibles?
 
-El proyecto publica paquetes para macOS en Apple silicon y Windows de 64 bits. Consulta GitHub Releases para ver los paquetes disponibles. Los paquetes de Windows no están firmados; la última actualización del motor se validó en macOS.
+Mac con Apple silicon y Windows de 64 bits. Consulta GitHub Releases para ver los paquetes disponibles. Los paquetes de Windows no están firmados.
 
 ## ¿Es un producto oficial de HawDB?
 

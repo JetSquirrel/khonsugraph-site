@@ -1,4 +1,5 @@
-import { rm, mkdir, cp } from 'node:fs/promises';
+import { rm, mkdir, cp, readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -19,5 +20,11 @@ await rm('dist/site', { recursive: true, force: true });
 await mkdir('dist/site', { recursive: true });
 run('npm', ['--prefix', 'docs', 'run', 'build']);
 await cp('home', 'dist/site', { recursive: true });
+// Minify the published copies with the esbuild that comes with VitePress. home/ stays readable.
+const { transform } = createRequire(resolve('docs/node_modules/vitepress/package.json'))('esbuild');
+for (const name of ['styles.css', 'landing.css', 'flight.js', 'demos.js']) {
+  const { code } = await transform(await readFile(`home/${name}`, 'utf8'), { loader: name.split('.').pop(), minify: true, target: ['chrome111', 'safari16.4', 'firefox114'] });
+  await writeFile(`dist/site/${name}`, code);
+}
 run('node', ['scripts/sitemap.mjs']);
 run('node', ['scripts/check.mjs']);

@@ -1,6 +1,6 @@
 # KhonsuGraph
 
-> Built for Hunters. Open-source, local-first graph investigation workbench on HawDB, for macOS and Windows. Cypher and PostgreSQL SQL, a graph canvas, path exploration, record-level evidence, graph algorithms, saved investigations, data-source plugins (CSV, AWS, Neo4j) and reviewable .dash dashboards, with a JSON CLI for AI agents. Independent of HawDB. Apache-2.0.
+> Built for Hunters. Open-source, local-first graph investigation tool on HawDB, for macOS and Windows. Cypher and PostgreSQL SQL, a graph canvas, path exploration, record-level evidence, graph algorithms, saved investigations, data-source plugins (CSV, AWS, Neo4j) and reviewable .dash dashboards, with a JSON CLI for AI agents. Independent of HawDB. Apache-2.0.
 
 ## Overview
 
