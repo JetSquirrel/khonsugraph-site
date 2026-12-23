@@ -2,94 +2,86 @@
 
 Suivez les connexions. Découvrez les preuves.
 
-Un atelier d’investigation par graphe, open source et local-first, pour la sécurité, l’infrastructure et au-delà. Suivez les connexions dans les graphes HawDB avec Cypher et SQL, connectez vos données et construisez des tableaux de bord avec votre agent IA.
+KhonsuGraph est une application de bureau open source d’investigation par graphe, construite sur HawDB. Importez vos données, interrogez-les en Cypher ou en SQL, trouvez les chemins entre les enregistrements et partagez les résultats sous forme de tableaux de bord.
 
-## UNE HISTOIRE D’EXPLORATION
+## Notre approche
 
-L’histoire de l’exploration de l’inconnu est aussi une histoire de pistes suivies.
+Du suivi des traces à l’analyse de données, on a toujours trouvé des réponses en reliant des indices.
 
-### LA NATURE SAUVAGE ANCIENNE — Les chasseurs suivaient les traces.
+### Préhistoire — Les chasseurs suivaient les traces
 
-Dans une nature sans cartes, les chasseurs lisaient les empreintes dans la terre, les branches brisées et les traces laissées par les animaux.
+Les chasseurs observaient les empreintes, les branches cassées et d’autres signes pour savoir où l’animal était allé.
 
-Une empreinte seule dit peu. Reliée à la suivante, elle révèle un chemin : par où l’animal est passé et où il pourrait aller.
+Des traces reliées indiquent une direction.
 
-Reliez les traces. Une direction commence à apparaître.
+### Égypte antique — Les voyageurs s’aidaient de la lune
 
-### ÉGYPTE ANTIQUE — Les voyageurs levaient les yeux vers la lune.
+Khonsou est le dieu de la lune dans l’Égypte antique. Son nom signifie « voyageur » et a inspiré celui de KhonsuGraph.
 
-Dans la mythologie égyptienne, Khonsu est le dieu de la lune, du voyage et de la protection. Son nom signifie « voyageur », évoquant le périple de la lune dans le ciel nocturne.
+Le clair de lune aidait les voyageurs à trouver leur chemin la nuit.
 
-Quand le soleil se couche, le clair de lune montre aux voyageurs un chemin dans l’obscurité.
+### Grandes découvertes — Les navigateurs observaient les étoiles
 
-L’obscurité ne signifie pas qu’il n’y a pas de chemin. Seulement qu’il reste à trouver.
+Les navigateurs fixaient leur cap d’après la position des étoiles, les vents, les courants et les journaux de bord.
 
-### L’ÈRE DES GRANDES DÉCOUVERTES — Les explorateurs suivaient les étoiles.
+Les étoiles reliées ont formé des cartes pour naviguer.
 
-En quête d’épices et de routes maritimes vers l’Est, les navigateurs s’aventuraient dans des eaux inconnues.
+### Aujourd’hui — Les analystes suivent les données
 
-Ils lisaient la position des étoiles avec les vents, les courants et les carnets de voyage pour s’orienter en pleine mer.
+Les analystes cherchent des indices dans les journaux, les actifs, les identités et les transactions.
 
-Une étoile isolée n’est qu’un point de lumière. Reliées, les étoiles deviennent une carte pour naviguer.
+Des données reliées donnent une vue complète d’un événement.
 
-### AUJOURD’HUI — Nous suivons les traces numériques.
+KhonsuGraph applique la même méthode à l’analyse de données : Relier les indices, trouver la vérité
 
-Aujourd’hui, les chasseurs de menaces suivent des traces dans le monde numérique. Son obscurité se cache dans des masses de données.
+KhonsuGraph. Conçu pour les chasseurs.
 
-Les analystes de sécurité reconstituent les attaques à partir des journaux. Les SRE tracent les dépendances entre services pour localiser les causes racines et comprendre leur impact. Les auditeurs suivent les transactions et les relations entre entités pour révéler anomalies et risques.
-
-Des événements, des actifs et des identités apparemment sans lien révèlent leur histoire à travers leurs connexions.
-
-Des traces dans la nature aux cartes du ciel nocturne, puis aux réseaux de relations numériques, nous avons toujours fait la même chose : Relier les indices. Trouver la vérité.
-
-C’est KhonsuGraph. Conçu pour les chasseurs.
-
-- **Chasseurs de menaces**: Tracer les chemins d’attaque et les menaces.
-- **SRE**: Tracer les causes racines et les dépendances.
-- **Enquêteurs fraude**: Tracer les transactions anormales et les liens cachés.
-- **Chercheurs**: Explorer les motifs des réseaux complexes.
+- **Analystes sécurité**: Analyser les chemins d’attaque et les menaces.
+- **SRE**: Trouver les causes racines et cartographier les dépendances.
+- **Enquêteurs fraude**: Repérer les transactions inhabituelles et les liens cachés.
+- **Chercheurs**: Étudier la structure des réseaux complexes.
 
 KhonsuGraph — Built for Hunters. Conçu pour les chasseurs.
 
-## Connectez vos sources
+## Sources de données
 
 Importez des nœuds et des relations depuis un CSV, synchronisez vos ressources AWS, copiez une base Neo4j ou Cartography, ou écrivez un plugin pour votre propre système.
 
-[Sources de données](https://khonsugraph.com/docs/fr/data-sources)
+[Documentation des sources](https://khonsugraph.com/docs/fr/data-sources)
 
-## Interrogez en Cypher ou en SQL
+## Requêtes Cypher et SQL
 
-Inspectez le schéma, écrivez une requête et affichez le résultat sous forme de tableau ou de graphe à explorer.
+Parcourez le schéma, écrivez des requêtes et affichez les résultats sous forme de tableau ou de graphe.
 
-[Interroger votre graphe](https://khonsugraph.com/docs/fr/queries)
+[Guide des requêtes](https://khonsugraph.com/docs/fr/queries)
 
-## Suivez le chemin
+## Recherche de chemins
 
-Partez de n’importe quel nœud, en limitant la marche par nombre de sauts et par types de relations, et obtenez le chemin le plus court vers une cible.
+Explorez à partir de n’importe quel nœud, filtrez par nombre de sauts et par type de relation, et trouvez le plus court chemin vers une cible.
 
-[Tracer un chemin](https://khonsugraph.com/docs/fr/investigations)
+[Exploration de chemins](https://khonsugraph.com/docs/fr/investigations)
 
-## Trouvez l’essentiel
+## Algorithmes de graphe
 
-Classez les nœuds avec PageRank et la betweenness, trouvez les communautés et les composantes, et mesurez les plus courts chemins. Les résultats concordent avec networkx.
+Classez les nœuds avec PageRank et la centralité d’intermédiarité, détectez les communautés et les composantes connexes, et calculez les plus courts chemins. Les résultats concordent avec networkx.
 
-[Analyser le graphe](https://khonsugraph.com/docs/fr/analysis)
+[Analyse de graphe](https://khonsugraph.com/docs/fr/analysis)
 
-## Conservez les preuves
+## Origine des données
 
-Chaque enregistrement indique quelle source l’a écrit et quand. Enregistrez une investigation, rouvrez-la après une mise à jour des données et vérifiez si la conclusion tient toujours.
+Chaque enregistrement indique sa source et sa date d’écriture. Enregistrez une investigation, puis rouvrez-la après une mise à jour des données pour vérifier vos conclusions.
 
-[Enregistrer une investigation](https://khonsugraph.com/docs/fr/investigations#saved-investigations)
+[Investigations enregistrées](https://khonsugraph.com/docs/fr/investigations#saved-investigations)
 
-## Partagez la conclusion
+## Tableaux de bord
 
-Transformez vos requêtes en un fichier .dash en texte brut avec des panneaux de graphe, des graphiques, des tableaux et des filtres partagés.
+Réunissez graphes, graphiques, tableaux et filtres partagés dans un fichier .dash en texte brut, facile à partager.
 
-[Créer un tableau de bord](https://khonsugraph.com/docs/fr/dashboards)
+[Guide des tableaux de bord](https://khonsugraph.com/docs/fr/dashboards)
 
 ## Qu’est-ce que KhonsuGraph ?
 
-KhonsuGraph est un atelier de bureau gratuit et open source pour les graphes HawDB locaux. Il réunit des requêtes Cypher et SQL au dialecte PostgreSQL, un canevas de graphe, des plugins de sources de données et des tableaux de bord en texte brut.
+KhonsuGraph est une application de bureau gratuite et open source pour travailler avec des graphes HawDB locaux. Elle réunit des requêtes Cypher et SQL au dialecte PostgreSQL, un canevas de graphe, des plugins de sources de données et des tableaux de bord en texte brut.
 
 ## Mon graphe quitte-t-il ma machine ?
 
@@ -97,7 +89,7 @@ Le stockage et les requêtes restent sur votre ordinateur. Les plugins de source
 
 ## Quelles plateformes sont prises en charge ?
 
-Le projet fournit des paquets de version pour macOS sur Apple silicon et Windows 64 bits. Consultez GitHub Releases pour les paquets disponibles. Les paquets Windows ne sont pas signés ; la dernière mise à niveau du moteur a été validée sur macOS.
+Les Mac avec Apple silicon et Windows 64 bits. Consultez GitHub Releases pour les paquets actuellement disponibles. Les paquets Windows ne sont pas signés.
 
 ## S’agit-il d’un produit officiel HawDB ?
 

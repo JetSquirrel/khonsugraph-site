@@ -2,94 +2,86 @@
 
 Den Verbindungen folgen. Die Beweise aufdecken.
 
-Eine quelloffene, local-first Werkbank für Graphuntersuchungen in Sicherheit, Infrastruktur und darüber hinaus. Folgen Sie Verbindungen in HawDB-Graphen mit Cypher und SQL, verbinden Sie Ihre Daten und bauen Sie Dashboards mit Ihrem KI-Agenten.
+KhonsuGraph ist eine quelloffene Desktop-App für Graphuntersuchungen auf Basis von HawDB. Importieren Sie Daten, fragen Sie sie mit Cypher oder SQL ab, finden Sie Pfade zwischen Datensätzen und teilen Sie die Ergebnisse als Dashboards.
 
-## EINE GESCHICHTE DER ERKUNDUNG
+## Unser Ansatz
 
-Die Geschichte der Erforschung des Unbekannten ist auch eine Geschichte des Spurenlesens.
+Vom Fährtenlesen bis zur Datenanalyse: Antworten finden sich, wenn man Hinweise miteinander verbindet.
 
-### DIE ALTE WILDNIS — Jäger folgten Spuren.
+### Urzeit — Jäger folgten Fährten
 
-In einer Wildnis ohne Karten lasen Jäger Fußabdrücke im Boden, abgebrochene Zweige und Spuren, die Tiere hinterlassen hatten.
+Jäger deuteten Fußspuren, abgebrochene Äste und andere Zeichen, um zu erkennen, wohin ein Tier gezogen war.
 
-Ein einzelner Fußabdruck sagt wenig. Mit dem nächsten verbunden, offenbaren die Spuren einen Weg: wo ein Tier gewesen ist und wohin es gehen könnte.
+Verbundene Spuren zeigen eine Richtung.
 
-Verbinden Sie die Spuren. Eine Richtung beginnt sich abzuzeichnen.
+### Altes Ägypten — Reisende nutzten das Mondlicht
 
-### DAS ALTE ÄGYPTEN — Reisende blickten zum Mond.
+Chons ist der altägyptische Mondgott. Sein Name bedeutet „Reisender“; nach ihm ist KhonsuGraph benannt.
 
-In der altägyptischen Mythologie ist Khonsu der Gott des Mondes, der Reise und des Schutzes. Sein Name bedeutet „Reisender“ und erinnert an die Reise des Mondes über den Nachthimmel.
+Mondlicht half Reisenden, nachts den Weg zu finden.
 
-Wenn die Sonne untergeht, zeigt das Mondlicht Reisenden einen Weg durch die Dunkelheit.
+### Zeitalter der Entdeckungen — Seefahrer lasen die Sterne
 
-Dunkelheit heißt nicht, dass es keinen Weg gibt. Nur, dass er noch gefunden werden muss.
+Seefahrer bestimmten ihren Kurs nach dem Stand der Sterne sowie nach Wind, Strömung und Logbüchern.
 
-### DAS ZEITALTER DER ENTDECKUNGEN — Entdecker folgten den Sternen.
+Aus verbundenen Sternen entstanden Karten für die Navigation.
 
-Auf der Suche nach Gewürzen und Seewegen nach Osten segelten Navigatoren in unbekannte Gewässer.
+### Heute — Analysten folgen Daten
 
-Sie lasen die Positionen der Sterne zusammen mit Winden, Strömungen und Reiseaufzeichnungen, um auf offener See ihren Kurs zu finden.
+Analysten suchen Hinweise in Logs, Assets, Identitäten und Transaktionen.
 
-Ein einzelner Stern ist nur ein Lichtpunkt. Verbunden werden Sterne zu einer Karte, nach der man navigiert.
+Verbundene Daten zeigen das ganze Bild eines Vorfalls.
 
-### HEUTE — Wir folgen digitalen Spuren.
+KhonsuGraph überträgt diesen Ansatz auf die Datenanalyse: Hinweise verbinden, Wahrheit finden
 
-Heute folgen Threat Hunter Spuren durch die digitale Welt. Ihre Dunkelheit verbirgt sich in gewaltigen Datenmengen.
+KhonsuGraph. Für Jäger gebaut.
 
-Sicherheitsanalysten rekonstruieren Angriffe aus Protokollen. SREs verfolgen Dienstabhängigkeiten, um Ursachen zu finden und ihre Auswirkungen zu verstehen. Prüfer folgen Transaktionen und Beziehungen zwischen Entitäten, um Anomalien und Risiken aufzudecken.
-
-Scheinbar unverbundene Ereignisse, Assets und Identitäten offenbaren ihre Geschichte durch ihre Verbindungen.
-
-Von Spuren in der Wildnis über Karten des Nachthimmels bis zu Netzwerken digitaler Beziehungen – haben wir immer dasselbe getan: Hinweise verbinden. Die Wahrheit finden.
-
-Das ist KhonsuGraph. Für Jäger gebaut.
-
-- **Threat Hunter**: Angriffspfade und Bedrohungen verfolgen.
-- **SREs**: Ursachen und Abhängigkeiten nachverfolgen.
-- **Betrugsermittler**: Auffällige Transaktionen und versteckte Verbindungen verfolgen.
-- **Forschende**: Muster in komplexen Netzwerken erkunden.
+- **Sicherheitsanalysten**: Angriffspfade und Bedrohungen analysieren.
+- **SREs**: Ursachen finden und Dienstabhängigkeiten erfassen.
+- **Betrugsermittler**: Ungewöhnliche Transaktionen und versteckte Verbindungen erkennen.
+- **Forschende**: Die Struktur komplexer Netzwerke untersuchen.
 
 KhonsuGraph — Built for Hunters. Für Jäger gebaut.
 
-## Quellen verbinden
+## Datenquellen verbinden
 
 Importieren Sie Knoten und Beziehungen aus CSV, synchronisieren Sie AWS-Ressourcen, kopieren Sie eine Neo4j- oder Cartography-Datenbank oder schreiben Sie ein Plugin für Ihr eigenes System.
 
 [Datenquellen](https://khonsugraph.com/docs/de/data-sources)
 
-## Mit Cypher oder SQL fragen
+## Abfragen mit Cypher und SQL
 
-Prüfen Sie das Schema, schreiben Sie eine Abfrage und sehen Sie das Ergebnis als Tabelle oder als Graphen, den Sie erkunden können.
+Durchsuchen Sie das Schema, schreiben Sie Abfragen und zeigen Sie die Ergebnisse als Tabelle oder Graph an.
 
-[Ihren Graphen abfragen](https://khonsugraph.com/docs/de/queries)
+[Abfrage-Leitfaden](https://khonsugraph.com/docs/de/queries)
 
-## Dem Pfad folgen
+## Pfade finden
 
-Gehen Sie von jedem Knoten nach außen, begrenzt durch Hops und Beziehungstypen, und ermitteln Sie den kürzesten Pfad zu einem Ziel.
+Erkunden Sie den Graphen von einem beliebigen Knoten aus, filtern Sie nach Hops und Beziehungstyp und finden Sie den kürzesten Pfad zu einem Ziel.
 
-[Einen Pfad verfolgen](https://khonsugraph.com/docs/de/investigations)
+[Pfadexploration](https://khonsugraph.com/docs/de/investigations)
 
-## Wesentliches finden
+## Graphalgorithmen
 
-Bewerten Sie Knoten mit PageRank und Betweenness, finden Sie Communities und Komponenten und messen Sie kürzeste Pfade. Die Ergebnisse stimmen mit networkx überein.
+Bewerten Sie Knoten mit PageRank und Betweenness, erkennen Sie Communitys und Zusammenhangskomponenten und berechnen Sie kürzeste Pfade. Die Ergebnisse stimmen mit networkx überein.
 
-[Den Graphen analysieren](https://khonsugraph.com/docs/de/analysis)
+[Graphanalyse](https://khonsugraph.com/docs/de/analysis)
 
-## Belege sichern
+## Datenherkunft prüfen
 
-Jeder Datensatz nennt die Quelle, die ihn geschrieben hat, und den Zeitpunkt. Speichern Sie eine Untersuchung, öffnen Sie sie nach Datenänderungen erneut und prüfen Sie, ob die Schlussfolgerung noch gilt.
+Jeder Datensatz enthält seine Quelle und den Zeitpunkt der Speicherung. Speichern Sie eine Untersuchung und öffnen Sie sie nach Datenänderungen erneut, um Ihre Ergebnisse zu prüfen.
 
-[Eine Untersuchung speichern](https://khonsugraph.com/docs/de/investigations#saved-investigations)
+[Gespeicherte Untersuchungen](https://khonsugraph.com/docs/de/investigations#saved-investigations)
 
-## Das Ergebnis teilen
+## Dashboards erstellen
 
-Machen Sie aus Abfragen eine Klartextdatei .dash mit Graph-Panels, Diagrammen, Tabellen und gemeinsamen Filtern.
+Kombinieren Sie Graphen, Diagramme, Tabellen und gemeinsame Filter in einer .dash-Textdatei, die sich leicht teilen lässt.
 
-[Ein Dashboard bauen](https://khonsugraph.com/docs/de/dashboards)
+[Dashboard-Leitfaden](https://khonsugraph.com/docs/de/dashboards)
 
 ## Was ist KhonsuGraph?
 
-KhonsuGraph ist eine kostenlose, quelloffene Desktop-Werkbank für lokale HawDB-Graphen. Sie vereint Cypher- und SQL-Abfragen im PostgreSQL-Dialekt, eine Graph-Zeichenfläche, Datenquellen-Plugins und Klartext-Dashboards.
+KhonsuGraph ist eine kostenlose, quelloffene Desktop-App für lokale HawDB-Graphen. Sie bietet Cypher- und SQL-Abfragen im PostgreSQL-Dialekt, eine Graph-Zeichenfläche, Datenquellen-Plugins und Dashboards als Textdateien.
 
 ## Verlässt mein Graph meinen Rechner?
 
@@ -97,7 +89,7 @@ Speicherung und Abfragen laufen auf Ihrem Computer. Quellen-Plugins können die 
 
 ## Welche Plattformen werden unterstützt?
 
-Das Projekt bietet Release-Pakete für macOS auf Apple silicon und 64-Bit-Windows. Verfügbare Pakete finden Sie in den GitHub Releases. Windows-Pakete sind nicht signiert; die letzte Engine-Aktualisierung wurde unter macOS validiert.
+Macs mit Apple silicon und 64-Bit-Windows. Aktuell verfügbare Pakete finden Sie in den GitHub Releases. Windows-Pakete sind nicht signiert.
 
 ## Ist das ein offizielles HawDB-Produkt?
 

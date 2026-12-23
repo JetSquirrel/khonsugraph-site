@@ -1,0 +1,36 @@
+/* Landing pages (/use-cases/, /compare/). Loaded after styles.css, only there. */
+.eyebrow{font-size:13px;line-height:1.5;color:#806a3d;margin:0 0 16px}
+.lp .section-lead{font-size:clamp(16px,1.3vw,21px);line-height:1.65;color:#5c6058;margin:0;max-width:30em}
+.lp .section-head .eyebrow,.lp .agent-section .eyebrow{font-size:15px;margin:0 0 14px}
+.agent-section .eyebrow{color:#cfc4a3}
+.steps{display:grid}
+.steps article{border-top:1px solid #b9beb0;padding-top:20px}
+.steps p{font-size:15px;line-height:1.7;color:var(--muted);margin:12px 0 18px}
+.step-top{font:14px var(--mono);color:#a68b51}
+.lp .dark-top{padding-bottom:12px}
+.lp-hero{position:relative;padding-top:clamp(36px,4vw,72px);padding-bottom:56px;max-width:900px;margin-left:max(5vw,calc((100% - 1720px)/2))}
+.lp .lp-hero h1{font-size:clamp(40px,5vw,72px);line-height:1.06;letter-spacing:-.035em;font-weight:600;margin:0 0 24px;max-width:15em}
+.lp-hero .eyebrow{color:#c5c9bb}
+.lp-hero .lead{font-size:clamp(15px,1.1vw,18px);color:#b2b9ad;max-width:640px;margin:0 0 32px}
+.crumbs{display:flex;gap:10px;font-size:12px;color:#8f978b;margin-bottom:28px}
+.crumbs a{color:#cfc4a3}
+.lp code{font:.9em var(--mono);background:#e8e5d8;border-radius:3px;padding:1px 5px;overflow-wrap:anywhere}
+.lp .dark-top code,.lp .agent-section code{background:#ffffff14}
+.lp-steps{grid-template-columns:repeat(4,1fr);gap:32px}
+.lp-steps .step-top{margin-bottom:24px}
+.lp-table{overflow-x:auto;border-top:1px solid #b9beb0}
+.lp-table table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+.lp-table th,.lp-table td{text-align:left;vertical-align:top;padding:16px 18px 16px 0;border-bottom:1px solid var(--line);line-height:1.6}
+.lp-table thead th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#777d6a;font-weight:650}
+.lp-table tbody th{font-weight:600;width:24%}
+.lp-table td{color:var(--muted)}
+.lp-table td:nth-child(2){color:var(--ink)}
+.lp-limits ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.lp-limits li{border-top:1px solid var(--line);padding:18px 0 18px 26px;position:relative;font-size:15px;line-height:1.75;color:var(--muted)}
+.lp-limits li:before{content:"!";position:absolute;left:0;top:18px;font:12px/1.75 var(--mono);color:#a68b51}
+.lp-related{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;font-size:14px;font-weight:550}
+.lp .agent-list li{line-height:1.75;margin-bottom:12px}
+.lp .terminal pre{font-size:12px;line-height:1.75}
+@media(max-width:1100px){.lp-steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){.lp-limits ul{grid-template-columns:1fr}}
+@media(max-width:540px){.lp-steps{grid-template-columns:1fr}.lp .lp-hero h1{font-size:38px}}

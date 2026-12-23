@@ -1,9 +1,9 @@
 ---
-description: KhonsuGraph 文档。开源的图调查桌面工作台：用 Cypher 和 SQL 查询，追踪路径，查看证据，构建仪表盘。
+description: KhonsuGraph 文档。开源图数据调查分析工具，支持 Cypher 和 SQL 查询、路径探索、数据溯源和仪表盘。
 ---
 # KhonsuGraph 文档
 
-KhonsuGraph 是开源、本地优先的图调查桌面工作台，基于 HawDB 构建。通过插件接入数据，使用 Cypher 查询关系、使用 PostgreSQL 方言 SQL 查询表，在图画布上追踪路径，保留每条记录背后的证据，再将结果组织成仪表盘。
+KhonsuGraph 是基于 HawDB 的开源图数据调查分析工具，数据保存在本机。你可以通过插件导入数据，使用 Cypher 查询关系、使用 PostgreSQL 方言 SQL 查询表，在图画布上探索路径，查看每条记录的来源，并通过仪表盘分享结果。
 
 这是基于 HawDB 的独立项目，采用 Apache-2.0 协议开源。
 

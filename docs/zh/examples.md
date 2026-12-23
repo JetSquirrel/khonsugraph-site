@@ -1,5 +1,5 @@
 ---
-description: 基于公开数据集的图调查示例：Sysmon 日志中的攻击链、服务故障影响面、ICIJ 离岸公司网络、比特币信任网络和 AWS 暴露面。
+description: 基于公开数据集的图数据分析示例：Sysmon 日志中的攻击链、服务故障影响面、ICIJ 离岸公司网络、比特币信任网络和 AWS 暴露面。
 ---
 # 示例
 
@@ -9,9 +9,9 @@ description: 基于公开数据集的图调查示例：Sysmon 日志中的攻击
 
 | 仪表盘 | 要回答的问题 | 数据来源 | 图规模 |
 | --- | --- | --- | --- |
-| [安全攻击链](#attack-chain) | 繁杂的主机日志里藏着怎样的攻击链？ | MITRE ATT&CK 和 OTRF Security-Datasets | 1,838 个节点，20,591 条关系 |
-| [SRE 影响范围](#blast-radius) | 一个服务故障会波及哪些服务？ | Google Online Boutique 服务清单 | 12 个服务，16 条调用路径 |
-| [离岸公司网络](#offshore-network) | 一批公司背后是谁？ | ICIJ Offshore Leaks | 5,577 个节点，6,515 条关系 |
+| [安全攻击链](#attack-chain) | 主机日志中存在怎样的攻击链？ | MITRE ATT&CK 和 OTRF Security-Datasets | 1,838 个节点，20,591 条关系 |
+| [SRE 影响范围](#blast-radius) | 一个服务故障会影响哪些服务？ | Google Online Boutique 服务清单 | 12 个服务，16 条调用路径 |
+| [离岸公司网络](#offshore-network) | 一批公司与哪些人员和机构有关联？ | ICIJ Offshore Leaks | 5,577 个节点，6,515 条关系 |
 | [账户信任网络](#trust-network) | 哪些账户被其他人警告？ | SNAP Bitcoin OTC 评价 | 5,881 个账户，35,592 条评价 |
 | 地铁附近租房 | 哪些房源靠近港铁站？ | OpenStreetMap MTR 数据和 Inside Airbnb 香港数据 | 5,730 个节点，17,119 条关系 |
 
@@ -19,7 +19,7 @@ description: 基于公开数据集的图调查示例：Sysmon 日志中的攻击
 
 ## 攻击链 {#attack-chain}
 
-面向安全工程师和威胁猎人。`security/attack_chain.dash` 把 MITRE ATT&CK（组织、软件、技术、缓解措施）与两段 OTRF Sysmon 攻击录像（Empire Mimikatz 和 Covenant PowerShell 远程执行）连接起来，进程创建和 LSASS 访问事件指向它们所对应的技术。选择一项技术，查看哪些已知组织使用它以及如何缓解；选择一个进程，查看它启动和连接了什么。
+面向安全工程师和安全分析师。`security/attack_chain.dash` 把 MITRE ATT&CK（组织、软件、技术、缓解措施）与两组 OTRF Sysmon 攻击日志（Empire Mimikatz 和 Covenant PowerShell 远程执行）连接起来，进程创建和 LSASS 访问事件指向它们所对应的技术。选择一项技术，查看哪些已知组织使用它以及如何缓解；选择一个进程，查看它启动和连接了什么。
 
 构建方式见下方命令，把 `sre` 换成 `security`，仪表盘换成 `attack_chain.dash`。
 
@@ -31,7 +31,7 @@ description: 基于公开数据集的图调查示例：Sysmon 日志中的攻击
 
 ## 信任网络 {#trust-network}
 
-面向审计人员。`audit/trust_network.dash` 探索 Bitcoin OTC 信任网络中谁评价了谁。[图分析](./analysis)可以找出支撑整个网络的账户：
+面向审计人员。`audit/trust_network.dash` 探索 Bitcoin OTC 信任网络中谁评价了谁。[图分析](./analysis)可以找出网络中的关键账户：
 
 ```sh
 khonsu graph analyze pagerank --db graphs/audit --type TRUSTS --top 10
@@ -62,11 +62,12 @@ khonsu open examples/sre/blast_radius.dash
 
 面向云安全工程师：AWS 账户的配置向互联网开放了什么，从互联网 CIDR 经过安全组和负载均衡器，到实例及其可使用的角色。
 
-AWS 插件保存的 AWS CLI 响应位于 [khonsugraph-marketplace](https://github.com/JetSquirrel/khonsugraph-marketplace) 仓库。把它检出到应用仓库旁边，然后在应用仓库根目录执行：
+插件市场仓库包含已保存的 AWS CLI 响应，仪表盘位于应用仓库。在应用仓库根目录执行：
 
 ```sh
-khonsu graph init graphs/aws
+git clone https://github.com/JetSquirrel/khonsugraph-marketplace ../khonsugraph-marketplace
 khonsu plugin install aws --yes
+khonsu graph init graphs/aws
 khonsu source add --db graphs/aws --plugin aws --name aws-fixture \
   -c "fixture_dir=$PWD/../khonsugraph-marketplace/plugins/aws/tests/fixture" -c regions=us-east-1
 khonsu plugin sync --source aws-fixture
@@ -77,4 +78,4 @@ khonsu open examples/aws/exposure.dash
 
 也可<a href="/docs/samples/exposure.dash" download>下载暴露面仪表盘</a>，它需要已导入的 AWS 图数据。
 
-从 0.3.0 开始，`khonsu plugin analyze aws exposure --db graphs/aws` 会给出带有规则和依据字段的发现，`khonsu graph explore` 可以追踪路径。见[调查](./investigations)。
+`khonsu plugin analyze aws exposure --db graphs/aws` 会给出带有规则和依据字段的发现，`khonsu graph explore` 可以追踪路径。见[调查](./investigations)。

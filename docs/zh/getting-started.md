@@ -5,7 +5,7 @@ description: 安装 KhonsuGraph，创建图并导入一个小型 CSV 示例。
 
 ## 安装
 
-在 [GitHub Releases](https://github.com/JetSquirrel/KhonsuGraph/releases) 查看可用安装包。发布流程构建 Apple 芯片 macOS DMG 和 64 位 Windows ZIP。Windows 包未签名；最近的引擎升级在 macOS 上验证，尚未在 Windows 上验证。
+在 [GitHub Releases](https://github.com/JetSquirrel/KhonsuGraph/releases) 查看可用安装包。发布流程构建 Apple 芯片 macOS DMG 和 64 位 Windows ZIP。Windows 包未签名。
 
 macOS 用户打开 DMG，将应用复制到 Applications。Windows 用户解压完整 ZIP，保留可执行文件旁的 `plugins` 文件夹。
 

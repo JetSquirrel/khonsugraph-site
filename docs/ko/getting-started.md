@@ -5,7 +5,7 @@ description: KhonsuGraph를 설치하고 그래프를 만들고 작은 CSV 예�
 
 ## 설치
 
-사용 가능한 패키지는 [GitHub Releases](https://github.com/JetSquirrel/KhonsuGraph/releases)에서 확인할 수 있습니다. 릴리스 워크플로는 Apple silicon macOS DMG와 64비트 Windows ZIP을 빌드합니다. Windows 패키지는 서명되지 않으며, 최근 엔진 업그레이드는 Windows가 아니라 macOS에서 검증되었습니다.
+사용 가능한 패키지는 [GitHub Releases](https://github.com/JetSquirrel/KhonsuGraph/releases)에서 확인할 수 있습니다. 릴리스 워크플로는 Apple silicon macOS DMG와 64비트 Windows ZIP을 빌드합니다. Windows 패키지는 서명되지 않습니다.
 
 macOS에서는 DMG를 열고 앱을 Applications 폴더로 복사하십시오. Windows에서는 ZIP 전체를 압축 해제하고, 실행 파일 옆에 `plugins` 폴더를 그대로 유지하십시오.
 

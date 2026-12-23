@@ -1,10 +1,13 @@
 # KhonsuGraph website
 
-The multilingual product website and documentation for [KhonsuGraph](https://github.com/JetSquirrel/KhonsuGraph), an open-source, local-first graph investigation workbench built for hunters. Built following the structure of `ducklocal-site` and `cloudbridge-site`. English is served from the root; Chinese, Japanese, Korean, French, German, Spanish, Brazilian Portuguese and Russian live under `/zh/`, `/ja/`, `/ko/`, `/fr/`, `/de/`, `/es/`, `/pt/` and `/ru/`.
+The multilingual product website and documentation for [KhonsuGraph](https://github.com/JetSquirrel/KhonsuGraph), an open-source, local-first graph investigation app built for hunters. Built following the structure of `ducklocal-site` and `cloudbridge-site`. English is served from the root; Chinese, Japanese, Korean, French, German, Spanish, Brazilian Portuguese and Russian live under `/zh/`, `/ja/`, `/ko/`, `/fr/`, `/de/`, `/es/`, `/pt/` and `/ru/`.
 
 | Path | Contents |
 | --- | --- |
 | `home/` | Static product pages for nine languages, shared CSS and brand illustrations |
+| `home/landing.css` | Extra styles for the English landing pages |
+| `home/flight.js` | The scroll-driven 3D flight through the hero illustration |
+| `scripts/demos.mjs`, `home/demos.js` | The two example graphs on the homepage |
 | `scripts/generate-home.mjs` | Homepage template; generates HTML, Markdown and discovery files |
 | `scripts/home-content.mjs` | Homepage copy for English, Chinese, Japanese, Korean, French, German, Spanish, Brazilian Portuguese and Russian |
 | `scripts/story-content.mjs` | Brand narrative for each homepage language |
@@ -24,7 +27,7 @@ npm run dev               # product pages on http://127.0.0.1:4173
 npm run dev:docs          # VitePress development server
 ```
 
-Edit homepage copy in `scripts/home-content.mjs` (and per-language narrative in `scripts/story-content.mjs`), then run `npm run generate`. Edit presentation in `home/styles.css`. Homepage HTML is committed so it can be served directly. The homepage is static and requires no JavaScript.
+Edit homepage copy in `scripts/home-content.mjs` (and per-language narrative in `scripts/story-content.mjs`), then run `npm run generate`. Edit presentation in `home/styles.css`. Homepage HTML is committed so it can be served directly. The homepage is static and complete without JavaScript; `home/flight.js` adds the 3D flight on top.
 
 ## Build and preview everything
 
@@ -37,11 +40,34 @@ Stop the other server first if port 4173 is occupied, or set `PORT=4174`. The bu
 
 The pages have no analytics, external fonts or third-party scripts. VitePress search runs locally. The homepage needs no framework or runtime dependencies.
 
+## The homepage examples
+
+`scripts/demos.mjs` holds the two graphs visitors can click, and `home/demos.js` makes them respond. The AWS answers are copied, shortened, from `examples/aws/golden.json` in the application repository at v0.4.0; the services come from Online Boutique's Kubernetes manifests. When a release changes a command or an answer, update `steps` there. Without JavaScript every step's answer is listed.
+
+## The homepage flight
+
+`home/flight.js` (plain WebGL2, no libraries) gives every pixel of `hero-traces.webp` a depth along its own ray from the resting camera. From that viewpoint the scene is exactly the painting; scrolling moves the camera past the traveler, along the gold route through four nodes of an AWS exposure path, and on to a moon made of graph, which opens into the page below. Captions come from `flight.beats` and node names from `flightNodes` in `scripts/generate-home.mjs`. The surrounding graph is decorative, not product data.
+
+Motion is kept comfortable on purpose, so keep these when changing the camera: it turns once, during the climb, and then only travels, with the moon still as a reference point; speed is capped; long jumps dim and cut instead of flying; the edges darken with speed; and nothing drifts on its own during the flight.
+
+If the illustration is replaced, update the coordinates at the top of the painting section in `flight.js`: `route`, `stopIndex`, `painted`, `MOON` and `edgeLine` are positions in the 1536 × 1024 image. `route` repeats `heroRoute` in `scripts/art.mjs`.
+
+An inline script in `<head>` adds `html.fly` only when WebGL2 is available and reduced motion is not requested. Without it, or if the script fails, the page shows the still illustration and leaves the flight out. The renderer pauses off screen and in background tabs, and lowers its resolution and grain count on slow machines.
+
+## Page speed
+
+- `scripts/build.mjs` minifies the published CSS and JavaScript with the esbuild that comes with VitePress; `home/` stays readable.
+- Pages link CSS and JavaScript as `name?v=<hash of its content>`, so run `npm run generate` after editing them. `home/_headers` sets how long browsers keep them.
+- Pictures are served as AVIF with WebP as the fallback. `node artifacts/web-images.mjs` writes the AVIF files, the small logo and the favicon; run it by hand after replacing a picture.
+- `flight.js` prepares its scene in slices of a few milliseconds, draws at half the frame rate while nobody is scrolling or pointing, and skips the graph or the moon while they are dark.
+
 The `hawdb-wasm-demo` project is a design and interaction reference only; the website does not embed or link to its online demo.
 
-`home/assets/exploration-story.png` is the user-supplied four-panel illustration, preserved as the original bitmap. Four SVG viewports display its individual panels in the brand narrative. The page serves `exploration-story.webp`, a quality-90 WebP encoding of the same bitmap (about 180 KB instead of 1.8 MB).
+`home/assets/exploration-story.png` is the user-supplied four-panel illustration, preserved as the original bitmap. `node artifacts/story-panels.mjs` cuts it into `story-1.webp` to `story-4.webp` (and 1107 px versions), enlarged three times with tightened edges so the ink stays sharp on dense screens; it needs `cwebp` and `dwebp` and runs by hand, not in the build. The gold line over the hunter's tracks is an SVG drawn from `tracks` in `scripts/story-content.mjs`, so update those points if the first panel changes.
 
 `home/assets/hero-traces.png` is the custom hero illustration generated with the built-in ChatGPT image generation tool. The generation prompt is saved in `artifacts/hero-image-prompt.md`. The page serves `hero-traces.webp` and a 960 px `hero-traces-960.webp` for narrow screens; regenerate them with `cwebp -q 82 -m 6` (add `-resize 960 0` for the small one) after replacing the PNG.
+
+`home/assets/trust-network.webp` draws all 5,881 accounts and 35,592 ratings of the Bitcoin OTC trust network. `artifacts/trust-network.mjs` renders it from the SNAP CSV and prints the figures quoted beside it.
 
 `home/assets/og-card.jpg` is the 1200×630 link-preview image every page names in `og:image`. `node scripts/og-card.mjs` renders it from the hero illustration and the logo; it needs `rsvg-convert` and macOS `sips`, and runs by hand, not in the build.
 

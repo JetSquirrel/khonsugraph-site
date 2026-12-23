@@ -19,7 +19,7 @@ Jeweils ein Prozess besitzt ein HawDB-Graphverzeichnis. Lesevorgänge und Dashbo
 
 ## Der Graph meldet old_format {#old-format}
 
-HawDB 0.25 hat sein Speicherformat geändert und liest keinen älteren Graphen, daher lässt sich ein von KhonsuGraph 0.2.0 oder früher geschriebener Graph nicht mit der Art `old_format` öffnen. `khonsu graph rebuild --db DIR` erstellt ihn aus seinen Datenquellen neu und behält das alte Verzeichnis daneben als `DIR.hawdb-old`. Alles, was von Hand statt durch eine Synchronisierung geschrieben wurde, wird nicht übernommen.
+HawDB 0.31 hat sein Speicherformat geändert und liest keinen älteren Graphen, daher lässt sich ein von KhonsuGraph 0.3.0 oder früher geschriebener Graph nicht mit der Art `old_format` öffnen. `khonsu graph rebuild --db DIR` erstellt ihn aus seinen Datenquellen neu und behält das alte Verzeichnis daneben als `DIR.hawdb-old`. Alles, was von Hand statt durch eine Synchronisierung geschrieben wurde, wird nicht übernommen.
 
 ## Ein Graph-Panel ist leer
 

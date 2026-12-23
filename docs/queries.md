@@ -70,7 +70,7 @@ KhonsuGraph 0.4.0 uses HawDB 0.41.0, whose Cypher differs from other graph datab
 - Vector values are returned as JSON number arrays. Columns come back in `RETURN` order; still read them by name.
 - `WHERE true` works in Cypher but not in SQL.
 
-A graph written before HawDB 0.25, by KhonsuGraph 0.2.0 or earlier, cannot be read by this version; see [troubleshooting](./troubleshooting#old-format).
+A graph written before HawDB 0.31, by KhonsuGraph 0.3.0 or earlier, cannot be read by this version; see [troubleshooting](./troubleshooting#old-format).
 
 ## Check a query, or ask in the ontology's words {#semantic}
 

@@ -19,7 +19,7 @@ Windows에서는 `khonsu.exe`를 압축을 푼 패키지의 나머지 파일과 
 
 ## 그래프가 old_format을 보고합니다 {#old-format}
 
-HawDB 0.25에서 저장 형식이 바뀌어 그 이전 그래프는 읽지 못하므로, KhonsuGraph 0.2.0 이하에서 작성한 그래프는 종류 `old_format`과 함께 열기에 실패합니다. `khonsu graph rebuild --db DIR`을 실행하면 데이터 소스에서 그래프를 다시 만들고, 이전 디렉터리는 `DIR.hawdb-old`로 옆에 보관합니다. 동기화가 아니라 직접 작성한 내용은 이전되지 않습니다.
+HawDB 0.31에서 저장 형식이 바뀌어 그 이전 그래프는 읽지 못하므로, KhonsuGraph 0.3.0 이하에서 작성한 그래프는 종류 `old_format`과 함께 열기에 실패합니다. `khonsu graph rebuild --db DIR`을 실행하면 데이터 소스에서 그래프를 다시 만들고, 이전 디렉터리는 `DIR.hawdb-old`로 옆에 보관합니다. 동기화가 아니라 직접 작성한 내용은 이전되지 않습니다.
 
 ## 그래프 패널이 비어 있습니다
 
